@@ -72,9 +72,47 @@ This tuple has the type: `(i32, [i32, 3], bool, char)`.
 ```rust
 // returns true if the supplied value is even
 fn is_even(n : u32) -> bool {
-	n % 2 == 0
+  n % 2 == 0
 }
 ```
+#####👀 Observations:
+- Functions defined with `fn`
+- Comments are the same as Java 
+- snake_case is mandated and the (compiler will moan otherwise) 
+- Types are declared second (Scala & Kotlin)
+- `->` signifies the return type of the function
+- The idiomatic way to return from a function is to not terminate with semi-colon
+
+
+Your turn:
+
+- 🦀 Write a function to add two signed integers.
+- 🦀 Write a function to xor two booleans.
+  - Test your function by adding in the following assertions to the main function
+
+```rust
+    assert_eq!(true, xor(true, false));
+    assert_eq!(true, xor(false, true));
+    assert_eq!(false, xor(false, false));
+    assert_eq!(false, xor(true, true));
+```
+
+Functions that dont care to return something have a return type of empty/unit syntax `()`. This can be implicit also 
+
+```rust
+fn say_hello() {
+    println!("hello");
+}
+```
+is just as valid as
+```rust 
+fn say_hello() -> () {
+    println!("hello");
+}
+```
+
+
+ 
 
 
 
