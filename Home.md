@@ -50,7 +50,7 @@ The `arch` length is notable. Arch depends on what computer you’re running on.
   -  a **char** `let c = 'A';` 
   -  an **array** `let a = [1, 2, 3];`
 
-🔎 *Hint: look out for compiler suggests if things go wrong.*
+🔎 *Hint: look out for compiler suggestions if things go wrong.*
 
 Let's look at the declaration of an array without type elision.
 
@@ -60,7 +60,7 @@ Let's look at the declaration of an array without type elision.
 
 This says the array contains exactly 3 `i32`
 
-Let's play with tuples. We can make a tuple of our all our currently decalred variables.
+Let's play with tuples. We can make a tuple of our all our currently declared variables.
 
 - 🦀 Create the tuple: `let stuff = (i, a, b, c);`
 
@@ -99,7 +99,7 @@ Everything is an expression in Rust. The semi-colon indicates a return value of 
 
 Your turn:
 
-🔎 *Hint: don't forget about when to use them semi-colons*
+🔎 *Hint: don't forget about when to use those semi-colons*
 
 - 🦀 Write a function to add two signed integers.
 - 🦀 Write a function to xor two booleans.
@@ -112,7 +112,7 @@ Your turn:
     assert_eq!(false, xor(true, true));
 ```
 
-Functions that dont care to return something have a return type of empty/unit syntax `()`. This can be implicit also 
+Functions that don't care to return something have a return type of empty/unit syntax `()`. This can be implicit also 
 
 ```rust
 fn say_hello() {
