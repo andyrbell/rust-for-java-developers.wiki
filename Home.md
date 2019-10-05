@@ -1,4 +1,4 @@
-## Hello, world!
+# Hello, world!
 
 🦀 Create & run a new Rust application 
 
@@ -23,7 +23,7 @@ The function in `src/main.rs` is where all the action is.
   - Entry point for the app is `main` (like Java/C etc)
   - Odd syntax for `println!` ...macros!
 
-## Primitives
+# Primitives
 
 - 🦀 Declare a new integer `let i = 1`
 - 🦀 Update the `println!` macro to output the variable `i`
@@ -33,24 +33,81 @@ The compiler complains becase **Rust is immutable by default**
 
 - 🦀 Make the variable mutable `let mut i = 1`
 
-Integer defaults to `i32`, we can declare this explictly 
+Integer defaults to `i32`, we can declare this explictly: 
 
 `let mut i : i32 = 1`
 
-Rust has a variety of integer types. If you're unsure `i32` is a safe bet
+Rust has a variety of integer types. If you're unsure `i32` is a safe bet.
 
 <img src="./primitives.png" width="300">
 
 The `arch` length is notable. Arch depends on what computer you’re running on. It will be 64 bits on a 64 bit machine and 32 bits on a 32 bit machine.
-`usize` is normally used for indexing things like arrays and vectors
+`usize` is normally used for indexing things like arrays and vectors.
 
-- 🦀 Declare the following primitives and `println!` each one
+- 🦀 Declare the following primitives and `println!` each one:
 
   -  a **bool** `let b = true;`
   -  a **char** `let c = 'A';` 
-  -  an **array** `let a = [1,2,3];`
+  -  an **array** `let a = [1, 2, 3];`
 
-🔎 *Hint: look out for compiler suggests if things go wrong*
+🔎 *Hint: look out for compiler suggests if things go wrong.*
+
+Let's look at the declaration of an array without type elision.
+
+🤓 Elision: *fancy term for the omission of code that in this case the  compiler can infer.*
+
+`let a : [i32; 3] = [1, 2, 3];`
+
+This says the array contains exactly 3 `i32`
+
+Let's play with tuples. We can make a tuple of our all our currently decalred variables.
+
+- 🦀 Create the tuple: `let stuff = (i, a, b, c);`
+
+This tuple has the type: `(i32, [i32, 3], bool, char)`. 
+
+---
+# Functions 
+
+```rust
+// returns true if the supplied value is even
+fn is_even(n : u32) -> bool {
+	n % 2 == 0
+}
+```
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```
+
+
 
 
 
