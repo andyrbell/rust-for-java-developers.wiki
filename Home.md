@@ -25,17 +25,17 @@ The function in `src/main.rs` is where all the action is.
 
 # Primitives
 
-- 🦀 Declare a new integer `let i = 1`
+- 🦀 Declare a new integer `let i = 1;`
 - 🦀 Update the `println!` macro to output the variable `i`
 - 🦀 On the next line after the declaration of `i`, increment it by 1 `i += 1;`
 
 The compiler complains becase **Rust is immutable by default**
 
-- 🦀 Make the variable mutable `let mut i = 1`
+- 🦀 Make the variable mutable `let mut i = 1;`
 
 Integer defaults to `i32`, we can declare this explictly: 
 
-`let mut i : i32 = 1`
+`let mut i : i32 = 1;`
 
 Rust has a variety of integer types. If you're unsure `i32` is a safe bet.
 
@@ -69,12 +69,24 @@ This tuple has the type: `(i32, [i32, 3], bool, char)`.
 ---
 # Functions 
 
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
 ```rust
 // returns true if the supplied value is even
 fn is_even(n : u32) -> bool {
   n % 2 == 0
+}  
+```
+</pre></td><td><pre>
+
+```java
+// returns true if the supplied value is even
+boolean isEven(int n) {
+  return n % 2 == 0;
 }
 ```
+</pre></td></tr></table>
 ##### 👀 Observations:
 - Functions defined with `fn`
 - Comments are the same as Java 
@@ -83,8 +95,11 @@ fn is_even(n : u32) -> bool {
 - `->` signifies the return type of the function
 - The idiomatic way to return from a function is to not terminate with semi-colon
 
+Everything is an expression in Rust. The semi-colon indicates a return value of empty/unit `()`. When it is absent at the end of a function it indicates the value of the expression will be returned.
 
 Your turn:
+
+🔎 *Hint: don't forget about when to use them semi-colons*
 
 - 🦀 Write a function to add two signed integers.
 - 🦀 Write a function to xor two booleans.
@@ -105,11 +120,45 @@ fn say_hello() {
 }
 ```
 is just as valid as
+
 ```rust 
 fn say_hello() -> () {
     println!("hello");
 }
 ```
+
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust
+if location == "devoxx" {
+    action = "learn stuff";
+    swag += 1;
+} else if location == "Elfde Gebod" {
+    action = "drink beer";
+    beer += 1;
+} else {
+    action = "sleep"
+}
+```
+</pre></td><td><pre>
+
+```java
+if (location == "devoxx") {
+  action = "learn stuff";
+  swag += 1
+} else if (location == "Elfde Gebod") {
+    action = "drink beer";
+    beer += 1;
+} else {
+    action = "sleep"
+}
+```
+</pre></td></tr></table>
+
+# Control Flow
+
 
 
  
