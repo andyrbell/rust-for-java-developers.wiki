@@ -75,7 +75,7 @@ fn is_even(n : u32) -> bool {
   n % 2 == 0
 }
 ```
-#####👀 Observations:
+##### 👀 Observations:
 - Functions defined with `fn`
 - Comments are the same as Java 
 - snake_case is mandated and the (compiler will moan otherwise) 
