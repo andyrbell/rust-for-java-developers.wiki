@@ -336,11 +336,88 @@ Let's recap. In order to mutate our data we had to
  - Call the function with a mutable reference `&mut conference`
  - Ensure the function accepted a mutable reference `s: &mut String`
 
-🦀 Try `println!`  one of the earlier read-only borrows of `conference` (`borrow1` etc) after the call to `make_awesome`
+🦀 Try `println!` one of the earlier read-only borrows of `conference` (`borrow1` etc) after the call to `make_awesome`
 
 👀 The compiler now extends the lifetime of `borrow1` to later in the function, past the call to `make_awesome`. This breaks the borrow-checker rules 💥
 
 <kbd><img src="./mut-error.png" /></kbd>
+
+> Users of an immutable reference don’t expect the values to suddenly change out from under them!
+
+# Structs
+
+
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust
+struct Conference {
+    name: String,
+    capacity: u32
+}
+
+impl Conference {
+
+  pub fn greeting(&self) {
+    println!("Welcome to {}!", self.name);
+  }
+}
+
+```
+</pre></td><td><pre>
+
+```java
+public Conference {
+	String name;
+	int capacity;
+	
+	public void grerting() {
+	  System.out.println(String.format("Welcome to %s!", this.name));
+	}
+}
+```
+</pre></td></tr></table>
+
+👀 The data is separated from its implementation 
+
+
+🦀 Go ahead and define the `Conference` struct  
+
+What’s that `&self` doing in there? Great question! Rust methods that want access to the data held in the struct have a special first param. It’s very similar to the `this` keyword in Java however it also it is also signifying that this is a readonly method. 
+
+
+🦀 Make an instance of a conference:  
+
+```rust
+let devoxx = Conference { name: String::from("Devoxx"), capacity: 3500 };
+```
+
+It’s possible to create a method that mutates state. 
+
+🦀 Add a function to mutate the capacity and invoke it:
+
+```rust
+pub fn increase_capacity(&mut self) {
+  self.capacity += 1;
+}
+```
+
+🔎 Don't forget about you can't mutate data without a `mut` binding
+
+If you want the equivalent of a static method in Java you drop the `&self`. However without the `self` you do not have access to the data. In rust this is called an *associated function*.
+
+🦀 Add an *associated function* to the `Conference` struct:
+
+```rust
+pub fn has_swag() -> bool {
+  true
+}
+```
+
+All conferences have swag! These are invoked with the :: syntax 
+
+🦀 Invoke the associated function with `let devoxx_has_swag = Conference::has_swag();`
 
 
 
