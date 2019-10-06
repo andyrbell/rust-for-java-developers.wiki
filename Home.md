@@ -39,13 +39,13 @@ The function in `src/main.rs` is where all the action is.
 
 # Primitives
 
-- 🦀 Declare a new integer `let i = 1;`
-- 🦀 Update the `println!` macro to output the variable `i`
-- 🦀 On the next line after the declaration of `i`, increment it by 1 `i += 1;`
+🦀 Declare a new integer `let i = 1;`  
+🦀 Update the `println!` macro to output the variable `i`  
+🦀 On the next line after the declaration of `i`, increment it by 1 `i += 1;`
 
 The compiler complains becase **Rust is immutable by default**
 
-- 🦀 Make the variable mutable `let mut i = 1;`
+🦀 Make the variable mutable `let mut i = 1;`
 
 Integer defaults to `i32`, we can declare this explictly: 
 
@@ -58,7 +58,7 @@ Rust has a variety of integer types. If you're unsure `i32` is a safe bet.
 The `arch` length is notable. Arch depends on what computer you’re running on. It will be 64 bits on a 64 bit machine and 32 bits on a 32 bit machine.
 `usize` is normally used for indexing things like arrays and vectors.
 
-- 🦀 Declare the following primitives and `println!` each one:
+🦀 Declare the following primitives and `println!` each one:
 
   -  a **bool** `let b = true;`
   -  a **char** `let c = 'A';` 
@@ -76,7 +76,7 @@ This says the array contains exactly 3 `i32`
 
 Let's play with tuples. We can make a tuple of our all our currently declared variables.
 
-- 🦀 Create the tuple: `let stuff = (i, a, b, c);`
+🦀 Create the tuple: `let stuff = (i, a, b, c);`
 
 This tuple has the type: `(i32, [i32, 3], bool, char)`. 
 
@@ -101,6 +101,7 @@ boolean isEven(int n) {
 }
 ```
 </pre></td></tr></table>
+
 ##### 👀 Observations:
 - Functions defined with `fn`
 - Comments are the same as Java 
@@ -109,15 +110,15 @@ boolean isEven(int n) {
 - `->` signifies the return type of the function
 - The idiomatic way to return from a function is to not terminate with semi-colon
 
-Everything is an expression in Rust. The semi-colon indicates a return value of empty/unit `()`. When it is absent at the end of a function it indicates the value of the expression will be returned.
+**Everything is an expression in Rust**. The semi-colon indicates a return value of empty/unit `()`. When it is absent at the end of a function it indicates the value of the expression will be returned.
 
 Your turn:
 
 🔎 *Hint: don't forget about when to use those semi-colons*
 
-- 🦀 Write a function to add two signed integers.
-- 🦀 Write a function to xor two booleans.
-  - Test your function by adding in the following assertions to the main function
+🦀 Write a function to add two signed integers.  
+🦀 Write a function to xor two booleans.  
+🦀 Test your function by adding in the following assertions to the main function
 
 ```rust
     assert_eq!(true, xor(true, false));
@@ -133,6 +134,7 @@ fn say_hello() {
     println!("hello");
 }
 ```
+
 is just as valid as
 
 ```rust 
@@ -141,6 +143,7 @@ fn say_hello() -> () {
 }
 ```
 
+# Control Flow
 
 <table><tr><th>Rust</th><th>Java</th></tr><tr><td>
 <pre>
@@ -171,15 +174,101 @@ if (location == "devoxx") {
 ```
 </pre></td></tr></table>
 
-# Control Flow
+👀 The standard *if else* block is the same only the parentheses around the condition are not needed
 
-
-
+In the previous section we learned that everything is an expression. 
  
-
-
-
+```rust
+let result : &str = if score > 75 { "pass" } else { "fail" };
 ```
+
+There is no ternary operator in Rust, this is the idiomatic way to denote this kind of assignment;
+
+🦀 Write a function that returns the largest of two integers
+
+# Ownership
+Ownership is Rust’s flagship feature. This unique feature is the reason it can operate safely without either manually managing the memory or relying on a garbage collector. Ownership is governed by 3 rules, they are deceptively simple and can result in some confusing battles with the compiler at first. Let’s take a look:
+
+ - 1️⃣ Each value in Rust has a variable that’s called its owner.
+ - 2️⃣ There can only be one owner at a time.
+ - 3️⃣ When the owner goes out of scope, the value will be dropped.
+
+🦀 Let's write an example
+
+```rust
+let x = 5;
+let y = x;
+println!("x = {}", x);
+```
+“X is assigned the value 5, y is assigned a copy of the value of x.” Now we have two variables both with the value of 5. Because integers are simple values with a known, fixed size, and these two 5 values are placed onto the stack. 
+
+Why does this copy happen? Because integer’s default to `i32` which has a known size so can be stored entirely on the stack. It’s cheap and fast to copy them around. This happens because `i32` implements the `Copy` trait. The primitive types including `bool`, `char`, the integers and floating points all implement the `Copy` trait and are treated in this way.
+
+🦀 Here is the string version
+
+```rust
+let x = String::from("Devoxx");
+let y = x;
+println!("x = {}", x);
+```
+
+Here we know that `x` is a pointer to some data on the heap. Is it safe to copy the pointer? No because it breaks the second rule. There are now two owners of the data and if one mutates the data there is no way for the other to know. So instead rust performs a move, which moves ownership to the new variable `y`. 
+
+Moving the string to y makes the old variable x invalid. It can’t be used again in the program, the compiler will let you know if you accidentally do.
+
+🦀 Try using the moved value `x` by `println!`ing it
+
+👀 We should see: 
+
+![](move-error.png)
+
+What if we don’t want to make x invalid? Well we have two options. 
+
+ - Clone
+ - Borrow
+
+Let’s discuss the first. 
+
+🦀 Fix the compiler error by cloning `x`
+
+```rust
+let x = String::from("Devoxx");
+let y = x.clone();
+```
+
+Now we have two separate pointers pointing to two areas of memory on the heap that have identical contents.  
+
+The final rule of borrowing says that if a variable goes out of scope the value will be dropped. These two pointers would both try to free the same memory, which is known as a double free error and can lead to memory corruption and potentially vulnerabilities.
+
+👀 Here's an example from the rust book
+
+```rust
+fn main() {
+    let s = String::from("hello");  // s comes into scope
+
+    takes_ownership(s);             // s's value moves into the function...
+                                    // ... and so is no longer valid here
+
+    let x = 5;                      // x comes into scope
+
+    makes_copy(x);                  // x would move into the function,
+                                    // but i32 is Copy, so it's okay to still
+                                    // use x afterward
+
+} // Here, x goes out of scope, then s. But because s's value was moved, nothing
+  // special happens.
+
+fn takes_ownership(some_string: String) { // some_string comes into scope
+    println!("{}", some_string);
+} // Here, some_string goes out of scope and `drop` is called. The backing
+  // memory is freed.
+
+fn makes_copy(some_integer: i32) { // some_integer comes into scope
+    println!("{}", some_integer);
+} // Here, some_integer goes out of scope. Nothing special happens.
+```
+
+
 
 
 
