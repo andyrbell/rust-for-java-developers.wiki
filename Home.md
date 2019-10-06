@@ -305,7 +305,6 @@ let borrow2 = &conference; //And again
 let borrow3 = &conference; //And again
 let borrow4 = &conference; //And again
 let borrow5 = &conference; //And again
-...
 
 ```
 
@@ -318,7 +317,7 @@ fn make_awesome(s : &mut String) {
 }
 ```
 
-This takes a **mutable** reference. The compiler enforces a single write-access (`&mut`), can be given at any one time only if there are no immutable borrows (`&`) still in scope.
+This takes a **mutable** reference `&mut`. The compiler enforces a single write-access (`&mut`), can be given at any one time only if there are no immutable borrows (`&`) still in scope.
 
 Let's see this in action
 
@@ -337,9 +336,9 @@ Let's recap. In order to mutate our data we had to
  - Call the function with a mutable reference `&mut conference`
  - Ensure the function accepted a mutable reference `s: &mut String`
 
-🦀 Try `println!`ing  one of the earlier read-only borrows (`borrow1` etc) of `conference` after the call to `make_awesome`
+🦀 Try `println!`  one of the earlier read-only borrows of `conference` (`borrow1` etc) after the call to `make_awesome`
 
-👀 The compiler now extends the lifetime of `borrow1` to later in the function past the call to `make_awesome`. This breaks the borrow-checker rules 💥
+👀 The compiler now extends the lifetime of `borrow1` to later in the function, past the call to `make_awesome`. This breaks the borrow-checker rules 💥
 
 <kbd><img src="./mut-error.png" /></kbd>
 
