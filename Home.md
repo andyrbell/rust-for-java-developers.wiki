@@ -435,7 +435,7 @@ pub fn new(name: &String) -> Conference {
 
 🦀 Create a "Devoxx France" with this constructor and then invoke the `greeting()` function.
 
-🔎 The constrcutor **borrows** the name arguement
+🔎 The constructor **borrows** the name argument
  
 # Enums 
 
@@ -490,7 +490,7 @@ We can make an instance like
 
 🦀 Create a `tomato_soup` option that includes bread
 
-Just like Java, enums can have methods on them. In this one we have matched on the &self to determine if its of type ‘Salad’. More on the match operator in a moment
+Just like Java, enums can have methods on them. In this one we have matched on the &self to determine if it's of type ‘Salad’. More on the match operator in a moment
 
 
 ```rust
