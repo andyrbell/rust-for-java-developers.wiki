@@ -395,7 +395,7 @@ let devoxx = Conference { name: String::from("Devoxx"), capacity: 3500 };
 
 It’s possible to create a method that mutates state. 
 
-🦀 Add a function to mutate the capacity and invoke it:
+🦀 Add a method to mutate the capacity and invoke it:
 
 ```rust
 pub fn increase_capacity(&mut self) {
@@ -418,6 +418,95 @@ pub fn has_swag() -> bool {
 All conferences have swag! These are invoked with the :: syntax 
 
 🦀 Invoke the associated function with `let devoxx_has_swag = Conference::has_swag();`
+
+## Constructors
+
+Associated functions are used as constructors because **Rust doesn't have dedicated constructors** like Java. 
+
+🦀 Add a constructor to the `Conference` `impl`:
+
+```ruat
+pub fn new(name: &String) -> Conference {
+  Conference { name: name.clone(), capacity: 0 }
+}
+```
+
+👀 We’ve used the convention “new” here. But it is just that we could have called it anything we like.
+
+🦀 Create a "Devoxx France" with this constructor and then invoke the `greeting()` function.
+
+🔎 The constrcutor **borrows** the name arguement
+ 
+# Enums 
+
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust
+pub enum FoodOption {
+    Sandwich,
+    Soup,
+    Salad
+}
+
+```
+</pre></td><td><pre>
+
+```java
+public enum FoodOption {
+    SANDWICH,
+    SOUP,
+    SALAD
+}
+```
+</pre></td></tr></table>
+
+👀 They're pretty similar!
+
+🦀 Create the FoodOptions enum and create an instance:
+
+```rust
+let salad = FoodOption::Salad;
+```
+
+One thing interesting about Rust enums is that like Java they can hold data, however that data doesn’t need to be homogenous 🤯. This allows for code like this 
+
+```rust
+enum FoodOption {
+    Sandwich (String),
+    Soup { name: String, bread: bool },
+    Salad
+}
+```
+
+🦀 Update the FoodOption enum to hold data like above
+
+We can make an instance like 
+
+```rust
+ let crab_sandwich = FoodOption::Sandwich("Crab".to_String());
+```
+
+🦀 Create a `tomato_soup` option that includes bread
+
+Just like Java, enums can have methods on them. In this one we have matched on the &self to determine if its of type ‘Salad’. More on the match operator in a moment
+
+
+```rust
+impl FoodOption {
+    pub fn is_vegan(&self) -> bool {
+        match *self {
+            FoodOption::Salad => true,
+            _ => false
+        }
+    }
+}
+```
+
+
+
+
 
 
 
