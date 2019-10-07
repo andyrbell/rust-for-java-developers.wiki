@@ -372,7 +372,7 @@ public Conference {
 	String name;
 	int capacity;
 	
-	public void grerting() {
+	public void greeting() {
 	  System.out.println(String.format("Welcome to %s!", this.name));
 	}
 }
