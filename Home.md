@@ -156,25 +156,25 @@ if location == "devoxx" {
     action = "drink beer";
     beer += 1;
 } else {
-    action = "sleep"
+    action = "sleep";
 }
 ```
 </pre></td><td><pre>
 
 ```java
-if (location == "devoxx") {
+if (location.equals("devoxx")) {
   action = "learn stuff";
-  swag += 1
-} else if (location == "Elfde Gebod") {
+  swag += 1;
+} else if (location.equals("Elfde Gebod")) {
     action = "drink beer";
     beer += 1;
 } else {
-    action = "sleep"
+    action = "sleep";
 }
 ```
 </pre></td></tr></table>
 
-👀 The standard *if else* block is the same only the parentheses around the condition are not needed
+👀 The standard *if else* block is very similar. The parentheses around the condition are not needed in Rust and, in this case, we are able to compare strings directly with `==`.
 
 In the previous section we learned that everything is an expression. 
  
