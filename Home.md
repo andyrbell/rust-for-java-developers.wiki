@@ -490,7 +490,7 @@ We can make an instance like
 
 🦀 Create a `tomato_soup` option that includes bread
 
-Just like Java, enums can have methods on them. In this one we have matched on the &self to determine if it's of type ‘Salad’. More on the match operator in a moment
+Just like Java, enums can have methods on them. In this one we have matched on the `&self` to determine if it's of type ‘Salad’. More on the match operator in a moment
 
 
 ```rust
@@ -503,6 +503,35 @@ impl FoodOption {
     }
 }
 ```
+
+## Option 
+One important Enum in the standard library is the `Option`.
+
+```rust
+enum Option<T> {
+    Some(T),
+    None,
+}
+```
+
+👀 It's Option and not Optional!
+
+[Option](https://doc.rust-lang.org/std/option/enum.Option.html) is so widely used and ubiquitous that it there is no need to import in order to use it. We can see from this that rust has generics. Obviously as Java people that’s a comfortable topic. We’ll cover those in a bit.
+
+🦀 Define the `User` struct below and create two users, one with a twitter handle and one without.
+🦀 Create a method on `User` called `display` that `println!` the details in the format of either
+
+- "name [twitter]"
+- "name"
+
+```rust
+struct User {
+    name: String,
+    twitter_handle: Option<String>
+}
+```
+ 
+
 
 
 
