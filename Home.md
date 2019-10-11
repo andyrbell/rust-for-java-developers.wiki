@@ -543,6 +543,7 @@ let squared = |x| x * x;
 let add = |a,b| a + b;
 
 let str_supplier = || String::from("Hello");
+
 ```
 </pre></td><td><pre>
 
@@ -551,7 +552,9 @@ let str_supplier = || String::from("Hello");
   
   BiFunction<Integer, Integer, Integer> add = (Integer a, Integer b) -> a + b;
         
-  Supplier<String> strSupplier = () -> "Hello";```
+  Supplier<String> strSupplier = () -> "Hello";
+  
+```
 </pre></td></tr></table>
  
 A closure is a lambda expression paired with an environment that binds each of its free variables to a value. 
