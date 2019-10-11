@@ -182,7 +182,7 @@ In the previous section we learned that everything is an expression.
 let result : &str = if score > 75 { "pass" } else { "fail" };
 ```
 
-There is no ternary operator in Rust, this is the idiomatic way to denote this kind of assignment;
+T**here is no ternary operator in Rust**, this is the idiomatic way to denote this kind of assignment;
 
 🦀 Write a function that returns the largest of two integers
 
@@ -530,10 +530,115 @@ struct User {
     twitter_handle: Option<String>
 }
 ```
+
+# Closures
+
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust
+let squared = |x| x * x;
+
+let add = |a,b| a + b;
+
+let str_supplier = || String::from("Hello");
+
+
+
+```
+</pre></td><td><pre>
+
+```java
+  Function<Integer, Integer> square = (Integer i) -> i * i;
+  
+  BiFunction<Integer, Integer, Integer> add = (Integer a, Integer b) -> a + b;
+        
+  Supplier<String> strSupplier = () -> "Hello";```
+</pre></td></tr></table>
  
+A closure is a lambda expression paired with an environment that binds each of its free variables to a value. 
+
+The closure body can contain multiple statements if enclosed in curly braces, with the final expression being the result of the closure.
+
+```rust
+let squared = |x| {
+    let result = x * x;
+    result
+};
+```
 
 
+🦀 Write a closure to complete the function below. Use the completed function to `println!` the factors of 100
 
+```rust 
+fn factors_of(n: u32) -> Vec<u32> {
+    (1..=n)
+        .filter(|f| n % f == 0)
+        .collect()
+}
+```
+
+The compiler is often able to infer the input and return types of closure from their usage. However, type annotations may be required in some cases to remove ambiguity or improve clarity.
+
+```rust
+let squared = |x: i32| -> u32 {
+    let result: u32 = (x * x) as u32;
+    result
+};
+```
+
+👀 `(1..=n)` is syntactic sugar over an [RangeInclusive](https://doc.rust-lang.org/std/ops/struct.RangeInclusive.html)  
+👀 The compiler infers the return type to be `Vec<u32>` because of the function signature.
+
+🦀 Write a closure to complete the [`fizz_buzz`](https://en.wikipedia.org/wiki/Fizz_buzz) function.
+
+```rust
+fn fizz_buzz() {
+    (1..=100).for_each(???)
+}
+```
+
+# Traits
+
+Traits are similar to interfaces in Java. They define shared behaviour that can be implemented by different types. For example, if we defined the following Animal trait:
+
+```rust
+pub trait Animal {
+    fn speak(&self) -> String;
+}
+```
+
+...and some animals:
+
+```rust
+pub struct Cat {}
+pub struct Dog {}
+```
+
+We can implement the trait for each type:
+
+```rust
+impl Animal for Cat {
+    fn speak(&self) -> String {
+        String::from("Meow")
+    }
+}
+
+impl Animal for Dog {
+    fn speak(&self) -> String {
+        String::from("Bark")
+    }
+}
+```
+
+We can then define functions that make use of trait bounds and accept any parameter that implements that trait.
+
+```rust
+pub fn make_noise<T: Animal>(animal: T) -> String {
+    animal.speak()
+}
+```
 
 
 
