@@ -684,7 +684,41 @@ Every impl for a trait must exist in either the crate that defines the trait or 
 
 🔎 Use the [`write!`](https://doc.rust-lang.org/std/macro.write.html) macro to get the job done 
 
+# Strings
 
+Unlike Java **there are two types of string in Rust**. [`String`](https://doc.rust-lang.org/std/string/struct.String.html) in Rust is akin to StringBuffer in Java. It’s heap allocated. A mutable dynamic thing. 
+
+By comparison we have `str`. It is a primitive type however we only ever interact with it in its borrowed form: `&str`.  It has a fixed size and is immutable. If you need a mutable string, convert to a `String`.
+
+When we write 
+
+```rust
+let msg = "Hello, world";
+```
+
+The inferred type of this is 
+
+```rust
+let msg : &str'static = "Hello, world";
+```
+This biggest difference from the JVM world is that in both cases these data structures are designed for use with valid unicode values only. 
+
+> "Rust has chosen to make the correct handling of String data the default behavior for all Rust programs, which means programmers have to put more thought into handling UTF-8 data upfront” - [Rust Book Ch8](https://doc.rust-lang.org/book/ch08-02-strings.html)
+
+In practice this means that we don’t use indices to slice into a string. There is a good example from the Rust book
+
+```rust
+let hello = "Здравствуйте";
+let first = &hello[0];
+```
+
+This doesn’t compile 💥. Rust prevents access like this and this is a great example why. The first letter is not the numeral 3 but is the Cyrillic letter Ze (like the pronunciation of ⟨z⟩ in "zoo"). This is the unicode U+0417 and in UTF-8 is represented by 2 bytes 208 followed by 151. 208 isn’t even a valid char on its own!
+
+The way to do the above in rust is to get a char iterator 
+
+```rust
+let answer = foo.chars().nth(0);
+```
 
 
 # .
