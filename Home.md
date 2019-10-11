@@ -543,9 +543,6 @@ let squared = |x| x * x;
 let add = |a,b| a + b;
 
 let str_supplier = || String::from("Hello");
-
-
-
 ```
 </pre></td><td><pre>
 
