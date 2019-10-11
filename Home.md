@@ -601,24 +601,19 @@ fn fizz_buzz() {
 
 # Traits
 
-Traits are similar to interfaces in Java. They define shared behaviour that can be implemented by different types. For example, if we defined the following Animal trait:
+
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
 
 ```rust
 pub trait Animal {
     fn speak(&self) -> String;
 }
-```
 
-...and some animals:
-
-```rust
 pub struct Cat {}
 pub struct Dog {}
-```
 
-We can implement the trait for each type:
-
-```rust
 impl Animal for Cat {
     fn speak(&self) -> String {
         String::from("Meow")
@@ -630,7 +625,34 @@ impl Animal for Dog {
         String::from("Bark")
     }
 }
+
 ```
+</pre></td><td><pre>
+
+```java
+public interface Animal {
+    String speak(); 
+}
+
+public class Cat implements Animal {
+    @Override
+    public String speak() {
+        return "Meow";
+    }
+}
+
+public class Dog implements Animal {
+    @Override
+    public String speak() {
+        return "Bark";
+    }
+}
+  
+```
+</pre></td></tr></table>
+
+Traits are similar to interfaces in Java. They define shared behaviour that can be implemented by different types. 
+
 
 We can then define functions that make use of trait bounds and accept any parameter that implements that trait.
 
@@ -640,7 +662,27 @@ pub fn make_noise<T: Animal>(animal: T) -> String {
 }
 ```
 
+It is also possible to define multiple trait bounds. The following function accepts any type T that implements both the Animal and Display traits.
 
+```rust
+pub fn make_noise<T: Animal + Pet>(animal: T) -> String {
+    animal.speak()
+}
+```
+
+🦀 Try and `println!` the devoxx struct made earlier with : `println!("{}", devoxx);` 💥
+
+The compiler errors 
+
+<kbd><img src="no-display-trait.png"/></kbd>
+
+
+
+Every impl for a trait must exist in either the crate that defines the trait or the crate that defines the type. If the trait and / or the type belong to the local crate that’s ok but not if both belong to other crates.
+
+🦀 Solve the compiler error by implementing the [`std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html) trait for the `Conference` struct we made earlier
+
+🔎 Use the [`write!`](https://doc.rust-lang.org/std/macro.write.html) macro to get the job done 
 
 
 
