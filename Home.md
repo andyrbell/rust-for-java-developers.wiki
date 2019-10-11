@@ -1,7 +1,7 @@
 # Getting started
 
 ## Linux / MacOS
-🦀 Install Rust with Rustup
+🦀 Install Rust with [Rustup](https://rustup.rs/)
 ```bash
 curl https://sh.rustup.rs -sSf | sh
 ```
@@ -35,9 +35,11 @@ The function in `src/main.rs` is where all the action is.
   - C family syntax, semi colons, brackets, braces all very familiar
   - Functions declared with `fn`
   - Entry point for the app is `main` (like Java/C etc)
-  - Odd syntax for `println!` ...macros!
+  - Odd syntax for [`println!`](https://doc.rust-lang.org/std/macro.println.html) ...macros!
 
 # Primitives
+
+Lets dive in with the primitive types
 
 🦀 Declare a new integer `let i = 1;`  
 🦀 Update the `println!` macro to output the variable `i`  
@@ -118,7 +120,7 @@ Your turn:
 
 🦀 Write a function to add two signed integers.  
 🦀 Write a function to xor two booleans.  
-🦀 Test your function by adding in the following assertions to the main function
+🦀 Test your xor function by adding in the following assertions to the main function
 
 ```rust
     assert_eq!(true, xor(true, false));
