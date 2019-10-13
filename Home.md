@@ -845,8 +845,89 @@ TLDR:
 - The compiler calls `deref()` any number of time to try and match the type
 
 
+# Match
+
+<table><tr><th>Rust (from <a href="https://doc.rust-lang.org/rust-by-example/flow_control/match.html">Rust by Example</a>)</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust 
+
+let info = match number {
+  // Match a single value 
+  1 => "One!",
+  // Match several values
+  2 | 3 | 5 | 7 | 11 => "This is a prime",
+  // Match an inclusive range
+  13..=19 => "A teen",
+  // Handle the rest of cases
+  _ => "Ain't special",
+};
 
 
+```
+</pre></td><td><pre>
+
+```java
+var info = switch (number) {
+  // Match a single value 
+  case 1 -> "One!";
+  // Match several values
+  case 2, 3, 5, 7, 11 -> "This is a prime";
+  // Handle the rest of cases
+  default -> "Ain't special";
+};
+  
+```
+</pre></td></tr></table>
+
+The match keyword is a powerful control flow operator. 
+
+The match expression has a series of match arms 💪🏻💪🏻. Each match arm has two parts: a pattern and some code. This matches a singular value, multiple named values, an inclusive range of values and the “_”, placeholder which is: “everything else”. 
+
+This is required because like Java 13's much improved switch expression, **the match operator is exhaustive**.
+
+
+## Destructuring 
+
+Match expressions can destructure. Here is an example of destructuring a 2-tuple of `i32`s. The second match arm has guard on it. 
+
+```rust
+enum Status {
+    Origin,
+    OutOfBounds,
+    InPlay
+}
+
+let coord = (5,5);
+
+let status = match coord {
+    (0,0) => Origin,
+    (x,y) if x < 0 || y < 0 => OutOfBounds,
+    _ => InPlay
+};
+```
+
+👀 We can impose conditions
+
+```rust
+    struct Foo {
+        x: (u32, u32),
+        y: u32,
+    }
+
+    match foo {
+        Foo { x: (1, b), y } => println!("First of x is 1, b = {},  y = {} ", b, y),
+
+        // you can destructure structs and rename the variables,
+        // the order is not important
+        Foo { y: 2, x: i } => println!("y is 2, i = {:?}", i),
+
+        // and you can also ignore some variables:
+        Foo { y, .. } => println!("y = {}, we don't care about x", y),
+        // this will give an error: pattern does not mention field `x`
+        //Foo { y } => println!("y = {}", y);
+    }
+```
 
 
 
