@@ -601,6 +601,11 @@ fn fizz_buzz() {
 }
 ```
 
+
+
+
+
+
 # Traits
 
 
@@ -686,26 +691,88 @@ Every impl for a trait must exist in either the crate that defines the trait or 
 
 🔎 Use the [`write!`](https://doc.rust-lang.org/std/macro.write.html) macro to get the job done 
 
+
+
+
+
 # Strings
 
-Unlike Java **there are two types of string in Rust**. [`String`](https://doc.rust-lang.org/std/string/struct.String.html) in Rust is akin to StringBuffer in Java. It’s heap allocated. A mutable dynamic thing. 
 
-By comparison we have `str`. It is a primitive type however we only ever interact with it in its borrowed form: `&str`.  It has a fixed size and is immutable. If you need a mutable string, convert to a `String`.
-
-When we write 
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
 
 ```rust
-let msg = "Hello, world";
-```
+  let s1 : &str = "a string literal";
+  let s2 : String = String::from(s1);
 
-The inferred type of this is 
+```
+</pre></td><td><pre>
+
+```java
+String s = "Good ol' Java String";
+  
+```
+</pre></td></tr></table>
+
+Unlike Java **there are two main types of string in Rust**. [`String`](https://doc.rust-lang.org/std/string/struct.String.html) in Rust is akin to StringBuffer in Java. It’s heap allocated. A mutable dynamic thing. 
+
+By comparison we have [`str`](https://doc.rust-lang.org/std/primitive.str.html). It is a primitive type however we only ever interact with it in its borrowed form: `&str` (pronounced: *string slice*).  It has a fixed size and is immutable. If you need a mutable string, use a `String` instead.
+
+String literals in your code will be baked into the binary and effectively have a static lifetime.
+
+## String slice a.k.a. &str
 
 ```rust
-let msg : &str'static = "Hello, world";
+    let hello_world : &str = "Hello, world";
+    let hello = &hello_world[..5];
+    let world = &hello_world[7..];
+    let separator = &hello_world[5..7];
 ```
-This biggest difference from the JVM world is that in both cases these data structures are designed for use with valid unicode values only. 
+
+👀 `hello_world` is an immutable string slice.   
+👀 There is only one string in example, the bindings are all just views/slices over the same bit of data.
+
+🦀 Slice into the Devoxx address to pick out the post code
+
+```rust
+let devoxx_address = "Kinepolis, Groenendaallaan 394, 2030 Antwerp (Belgium)"
+```
+## String
+
+If we want a mutable or owned `String` we can either start with the empty String: `let s = String::new();` or we have several ways to initialize a heap allocated `String` with a string slice:
+
+```rust
+let s = String::from(hello_world);
+let s = hello_world.into();
+let s = hello_world.to_string();
+```
+
+We can also slice into owned `String`s not just slices. 
+
+```rust
+let hello_world_owned : String = String::from(hello_world);
+let hello_slice : &str = &hello_world_owned[..5];
+```
+
+Let's standardise a phone number  
+🦀 Create a string slice named *devoxx_num* of "050 67 57 91"   
+🦀 Drop the leading 0 by slicing into *devoxx_num*.  
+🦀 Create a [String](https://doc.rust-lang.org/std/string/struct.String.html) *phone_num* from the string slice  
+🦀 Standardize the phone number inserting the prefix *"+32"*  
+🦀 Bonus points: try and remove the whitespace
+
+
+## UTF-8
+
+
+Another big difference from the JVM world is that in both cases these data structures are designed for use with valid unicode values only. 
 
 > "Rust has chosen to make the correct handling of String data the default behavior for all Rust programs, which means programmers have to put more thought into handling UTF-8 data upfront” - [Rust Book Ch8](https://doc.rust-lang.org/book/ch08-02-strings.html)
+
+
+
+## Indexing into Strings
+
 
 In practice this means that we don’t use indices to slice into a string. There is a good example from the Rust book
 
@@ -721,6 +788,66 @@ The way to do the above in rust is to get a char iterator
 ```rust
 let answer = foo.chars().nth(0);
 ```
+
+## Deref Coercion (TODO: remove?)
+
+### Derefencing
+```rust
+    let x = 5;
+    let y = &x;
+
+    assert_eq!(5, x);
+    assert_eq!(5, *y);
+```
+
+In the above example if we didn't have the Deref operator (*) the compiler would complain. We're trying to compare an integer and a reference to an integer.
+
+<kbd><img src="./deref-problem.png"/></kbd>
+
+### Coercion	
+
+Why does this work? 🤷🏻‍♂️
+
+```rust
+fn hello(name: &str) {
+    println!("Hello, {}!", name);
+}
+```
+
+Invoke 
+
+```
+    let m = String::from("Rust");
+    hello(&m);
+```
+
+Answer: Deref coercion
+
+
+> Deref coercion converts a reference to a type that implements Deref into a reference to a type that Deref can convert the original type into. Deref coercion happens automatically when we pass a reference to a particular type’s value as an argument to a function or method that doesn’t match the parameter type in the function or method definition. A sequence of calls to the deref method converts the type we provided into the type the parameter needs. - [Rust Book Ch15](https://doc.rust-lang.org/stable/book/ch15-02-deref.html)
+> 
+> The [`Deref`](https://doc.rust-lang.org/std/ops/trait.Deref.html#more-on-deref-coercion) trait looks like 
+
+```rust
+impl Deref for MyType {
+    type Target = SomeOtherType;
+
+    fn deref(&self) -> &Self::Target {
+        //...
+    }
+}
+```
+
+TLDR:
+
+- If we're passing a reference to a function
+- And the type of the reference doesn't match the type of the function param.  
+- The compiler calls `deref()` any number of time to try and match the type
+
+
+
+
+
 
 
 # .
