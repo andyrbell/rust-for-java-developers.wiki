@@ -886,6 +886,15 @@ The match expression has a series of match arms 💪🏻💪🏻. Each match arm
 
 This is required because like Java 13's much improved switch expression, **the match operator is exhaustive**.
 
+🦀 Use the match operator to complete the [`filter_map`](https://doc.rust-lang.org/core/iter/trait.Iterator.html#method.filter_map) function so that all uppercase chars are exluded and all remaining chars are converted to uppercase. Don't exclude '!'.
+
+```rust
+let random_chars = &['T','a','G','b','c','X','A','d','R','R','e','Z','f','g','!'];
+let filter_chars : String = random_chars.iter().filter_map(???).collect();
+assert_eq!(filter_chars, "ABCDEFG!");
+```    
+
+🔎 There are two uppercase methods on char, look at the return types
 
 ## Destructuring 
 
@@ -932,7 +941,7 @@ let status = match coord {
 🦀 Define the Rating enum
 
 ```rust
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 enum Rating {
     Awesome,
     Good,
