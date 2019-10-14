@@ -974,7 +974,177 @@ Your function should satisfy
   assert_eq!(rate(&fortran_days), WTF);
 ```
 
+# Project Structure
 
+```bash 
+├── Cargo.lock                      ⇐ cargo internals, nothing to see here
+├── Cargo.toml                      ⇐ project configuration
+├── src
+│   ├── bin
+│   │   └── another_executable.rs  ⇐ another binary crate
+│   ├── lib.rs                     ⇐ a library crate root
+│   └── main.rs                    ⇐ a binary crate root
+└── tests
+    └── some-integration-tests.rs
+```
+
+Notice there’s no unit tests in the tests folder. In Rust the convention is place unit tests in a test module in the same file as code it is testing. More about modules in a bit.
+
+## Package
+
+ - Logical grouping of code that produces one or more artifacts (called Crates, see below)
+ - Similar to a Maven / Gradle / SBT project
+ - Has a name and a version, as defined in Cargo.toml
+ - Can be published to a repository, e.g. https://crates.io/ (like Maven   - Central but for Rust) as a tar.gz
+ - Can depend on, or be a dependency of, other packages
+ - Can contain 0 or 1 library crates and 0 or more binary crates
+
+## Crate 
+ - Similar to a jar
+ - Can be either a library or a binary
+ - A binary crate produces an executable
+ - A library crate contains code that can be used by a binary or by other libraries as a dependency
+ - A crate is built from a tree of one or more modules, starting from the corresponding crate root, main.rs for the default binary crate or lib.rs for a library crate, and pulling in any modules referenced by those crate roots
+
+## Module
+ - A way of logically grouping code within your project to control scope and privacy
+ - Similar to Java 9+ modules, in that they enforce encapsulation
+ - All types and functions, as well as the modules itself, need to marked pub to be visible outside the module
+ 
+ 
+The following shows some nested modules defined in a `src/lib.rs`. 
+
+ 
+```rust
+mod conference {
+    mod scheduling {
+        fn allocate_room() {}
+
+        fn get_speakers() {}
+    }
+
+    mod voting {
+        fn rate_talk() {}
+
+        fn get_top_talks() {}
+    }
+}
+```
+
+This would create the following module tree, with the implicit crate module at the root:
+
+```bash
+crate
+ └── conference
+     ├── scheduling
+     │   ├── allocate_room
+     │   └── get_speakers
+     └── voting
+         ├── rate_talk
+         └── get_top_talks
+```
+
+## Path
+
+ - A way of referencing code within modules and crates
+ - Similar to specifying a full qualified classname or an import in Java
+
+👹👹//TODO exercise on modules
+
+# Error Handling 
+
+There are no Exceptions in Rust, Rust’s errors are a type like any other that must be dealt with appropriately. If all else fails, we can use the `panic!` macro to terminate a running program. 
+
+```rust
+pub main() {
+	panic!("I have no idea what I'm supposed to do ")
+}
+```
+
+In most cases there’s no need to go to the nuclear option ☢️. We can handle the error using the [`Result`](https://doc.rust-lang.org/core/result/index.html) enum. 
+
+```rust
+enum Result<T, E> {
+  Ok(T),
+  Err(E),
+}
+```
+
+Either we receive Ok and our data of type `T`, or Err of type `E`. Rust provides some special syntax along with a ton of helper methods to `map`, `filter`, `unwrap` etc to make this concept ergonomic. Let’s see an example. 
+
+🦀 Create the following function
+
+```rust
+fn read_data() -> Result<String, io::Error> {
+    fs::read_to_string("./data.txt")
+}
+```
+
+It might fail for a variety of reasons. One way to deal with this is just unwrap.
+
+🦀 Unwrap and assign to a function
+
+```rust
+let data = read_data().unwrap();
+```
+
+🦀 Create the `data.txt` in the root of the project. Add some text in.
+
+👀 Our code should no longer panic
+
+Our previous attempt at error handling shouldn’t be making it through any PR process. Just like Java Optional we shouldn’t be calling `.unwrap()` directly.
+
+Here we've panicked again but we could recover with some default data.
+
+```rust
+let data = read_data().unwrap_or_else(|| panic!("Problem reading data"));
+```
+
+Like in Java, quite often we don’t care to handle the error there and then and we’re happy to let it bubble up by sticking throws `FooException` on the signature. **When the function we’re in also returns a `Result`** Rust lets you bubble out the Err by using the `?` syntax.
+
+```rust
+let data = get_data()?;
+```
+
+The match operator is also a decent way to handle errors that you want to do more with
+
+```rust
+match read_data() {
+    Ok(data) => println!("Found the data {}", data),
+    Err(e) => println!("Encountered a problem: {}")
+}
+```
+
+# Testing
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_add() {
+        assert_eq!(4, add(2, 2));
+    }
+}
+```
+</pre></td><td><pre>
+
+```java
+var info = switch (number) {
+  // Match a single value 
+  case 1 -> "One!";
+  // Match several values
+  case 2, 3, 5, 7, 11 -> "This is a prime";
+  // Handle the rest of cases
+  default -> "Ain't special";
+};
+  
+```
+</pre></td></tr></table>
 
 
 # .
