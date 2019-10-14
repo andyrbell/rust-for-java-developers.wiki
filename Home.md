@@ -929,6 +929,43 @@ let status = match coord {
     }
 ```
 
+🦀 Define the Rating enum
+
+```rust
+#[derive(Debug)]
+enum Rating {
+    Awesome,
+    Good,
+    WTF,
+    NotSure
+}
+```
+
+🦀 Use the `match` operator to complete the rate function. It must follow the rules:   
+
+ - Conferences named "Devoxx" are `Awesome`  
+ - Any conference over a 1000 capacity is `Good`
+ - Any conference with Fortran in the title is rated `WTF`
+ - Anything else is `NotSure`
+
+```rust
+fn rate(conf : &Conference) -> Rating {}
+```
+
+Your function should satisfy 
+
+```rust
+  let google_io = Conference { name: "Google IO".into(), capacity: 5000 };
+  let rust_fest = Conference { name: "Rust Fest".into(), capacity: 600 };
+  let fortran_days = Conference::new("Fortran Days".into());
+    
+  assert_eq!(rate(&devoxx), Awesome);
+  assert_eq!(rate(&google_io), Good);
+  assert_eq!(rate(&rust_fest), NotSure);
+  assert_eq!(rate(&fortran_days), WTF);
+```
+
+
 
 
 # .
