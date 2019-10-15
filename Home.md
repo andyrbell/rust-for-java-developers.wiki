@@ -1011,6 +1011,7 @@ Notice there’s no unit tests in the tests folder. In Rust the convention is pl
  - Similar to Java 9+ modules, in that they enforce encapsulation
  - All types and functions, as well as the modules itself, need to marked pub to be visible outside the module
 
+## Folder
  
 🦀 Create a folder `devoxx` under `$PROJECT/src/`    
 🦀 Create a file `mod.rs` under `devoxx`    
@@ -1025,19 +1026,26 @@ devoxx::hello();
 
 👀 The `mod.rs` is by convention. 
 
+# File
+
 We can also declare a module at the filename level...
 
 🦀 Create a file `model.rs` in `src/devoxx`  
 🦀 In the `devoxx.rs` include the module with `pub mod model;`  
-🦀 Expose the `Conference` struct by making it publi: `pub struct Conference`  
+🦀 Expose the `Conference` struct by making it public: `pub struct Conference`  
 🦀 Move the struct `Conference` and any `impl`s into the `model.rs` file.  
 🦀 Fix the import errors in `main.rs` with `use crate::devoxx::model::Conference;` 
 
+🔎 Just as you would in Java you will need to sort out imports when moving code  
+🔎 The fields of the Conference struct will need to be made public.
 
- 
+There is yet another  
 The following shows some nested modules defined in a `src/lib.rs`. 
 
  
+## Intra File  
+We can define modules inside files 
+
 ```rust
 mod conference {
     mod scheduling {
@@ -1067,12 +1075,13 @@ crate
          └── get_top_talks
 ```
 
+We'll come back to this style when come to test modules
+
 ## Path
 
  - A way of referencing code within modules and crates
  - Similar to specifying a full qualified classname or an import in Java
 
-👹👹//TODO exercise on modules
 
 # Error Handling 
 
@@ -1176,9 +1185,11 @@ The test itself is then defined with the `#[test]` attribute. The call to the `a
 
 Tests can be ignored with the `#[ignore]` attribute.
 
-🦀 Create a folder under src
+🦀 Navigate to the `model.rs` and create a test module  
+🦀 Create a test  
+🦀 Make a new instance of a `Conference` and test the `increase_capacity` method using the [`assert_eq`](https://doc.rust-lang.org/core/macro.assert_eq.html) macro
 
-
+🔎 Intellij users can use the live templates `tmod`/`tfn`/`ae` with the tab key to create test modules/test functions/`assert_eq!`
 
 # .
 # .
