@@ -1010,7 +1010,30 @@ Notice there’s no unit tests in the tests folder. In Rust the convention is pl
  - A way of logically grouping code within your project to control scope and privacy
  - Similar to Java 9+ modules, in that they enforce encapsulation
  - All types and functions, as well as the modules itself, need to marked pub to be visible outside the module
+
  
+🦀 Create a folder `devoxx` under `$PROJECT/src/`    
+🦀 Create a file `mod.rs` under `devoxx`    
+🦀 Write a **public** (`pub`) function `hello` in the file that `println` some arbitary text  
+🦀 In the main.rs, after the import declarations drop in `use devoxx`  
+🦀 Call the `hello` function from the `main`:
+
+
+```rust
+devoxx::hello();
+```
+
+👀 The `mod.rs` is by convention. 
+
+We can also declare a module at the filename level...
+
+🦀 Create a file `model.rs` in `src/devoxx`  
+🦀 In the `devoxx.rs` include the module with `pub mod model;`  
+🦀 Expose the `Conference` struct by making it publi: `pub struct Conference`  
+🦀 Move the struct `Conference` and any `impl`s into the `model.rs` file.  
+🦀 Fix the import errors in `main.rs` with `use crate::devoxx::model::Conference;` 
+
+
  
 The following shows some nested modules defined in a `src/lib.rs`. 
 
@@ -1134,17 +1157,27 @@ mod tests {
 </pre></td><td><pre>
 
 ```java
-var info = switch (number) {
-  // Match a single value 
-  case 1 -> "One!";
-  // Match several values
-  case 2, 3, 5, 7, 11 -> "This is a prime";
-  // Handle the rest of cases
-  default -> "Ain't special";
-};
+public class FooTest {
+
+    @Test
+    public void testAdd() {
+        assertEquals(4, add(2,2));
+    }
+}    
   
 ```
 </pre></td></tr></table>
+
+In the above example, `add` is the function under test. A module `tests` is defined, with the conditional compilation attribute `#[cfg(test)]`. Attributes are similar to annotations in Java. This attribute ensures that the module is only compiled when a config flag of test is passed to `rustc`, e.g. `--cfg "test"`, which is what cargo will do when running cargo test.
+
+Within the tests modules, the use `super::*;` wildcard path imports all functions and types from the enclosing parent module.
+
+The test itself is then defined with the `#[test]` attribute. The call to the `assert_eq` macro will panic and cause the test to fail if the two arguments are not equal.
+
+Tests can be ignored with the `#[ignore]` attribute.
+
+🦀 Create a folder under src
+
 
 
 # .
