@@ -43,3 +43,6 @@ mod tests {
 }
 ```
 
+# Structured data
+
+🦀 Convert each line read in from talks.txt into a `Talk` struct
