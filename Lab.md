@@ -6,11 +6,11 @@
 
 ```
 [dependencies]
- serde_json = "1.0.40"
- serde_derive = "1.0.94"
- failure = "0.1"
- chrono = { version = "0.4", features = ["serde"] }
- chrono-tz = { version = "0.5.1", features = ["serde"] }
+serde_json = "1.0.40"
+serde_derive = "1.0.94"
+failure = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = { version = "0.5.1", features = ["serde"] }
 ```
 The *serde* crates are for *ser*ialization/*de*serialization, the *failure* crate helps us with error handling and the *chrono* crate is the date time library. If you're curious there's more information [here](https://serde.rs/), [here](https://rust-lang-nursery.github.io/failure/), and [here](https://github.com/chronotope/chrono)
 
