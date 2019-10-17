@@ -16,7 +16,7 @@ The *serde* crates are for **ser**ialization/**de**serialization, the *failure* 
 
 ## Reading file data
 
-🦀 Write a function in the `devoxx` module (we created in part 1) to read in data from `./devoxx-data/talks.txt` 
+🦀 Write a function in the `devoxx` module (`src/devoxx/mod.rs`) to read in data from `./devoxx-data/talks.txt` 
 
  - Function with signature `pub fn read_talks() -> Result<Vec<String>, failure::Error>`
  - [`fs::read_to_string`](https://doc.rust-lang.org/std/fs/fn.read_to_string.html) will help!
