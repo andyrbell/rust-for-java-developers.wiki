@@ -96,9 +96,29 @@ This test will help prove you're on the right track
 
 🦀 Read in talk data from a file in JSON format  
 
-More skills required:
+- Make a git commit
+
+👀 Take a look in `./devoxx/monday.json`. It contains information about a number of  conference talks, their times and some metadata. We are going to read in this file and build a `Vec` of `ScheduleItem` modelling just our two fields : `talk_title` & `from_date` (for now). 
+
+As you can see the by the first entry, the *talkTitle* can null. So we will need to handle this. The json properties are also in camelCase which we can't mirror in our code because the Rust compiler will complain.
+
+- Make the talk_tile optional with `Option`. This will break your previous efforts, you can choose to adopt your code to use `Option` or comment it out for now.  
+- Create `get_talks_by_day` function to take a day of the week and return a `Vec<ScheduleItem>`  
+- Use the serde::from_str(...) to transform the file into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error`
+
+
+
+
+
+
+
+
+## More skills required:
+We can either work these into existing examples or a new section in part 1 for vec! and operating with iterators
+
  - lines() //iterators that called something else Lines, etc
  - line.split(",").collect::<Vec<&str>>();
  - FromStr triat
  - Vec, collect 
+ - mapping error
 

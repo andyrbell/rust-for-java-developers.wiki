@@ -1085,7 +1085,17 @@ We'll come back to this style when come to test modules
 
 # Error Handling 
 
-There are no Exceptions in Rust, Rust’s errors are a type like any other that must be dealt with appropriately. If all else fails, we can use the `panic!` macro to terminate a running program. 
+There are no Exceptions in Rust, Rust’s errors are a type like any other that must be dealt with appropriately. 
+
+When errors are our encountered, there 3 options:
+
+- Recover 
+- Rethrow
+- Panic 
+
+If we're writing experimental code then panicking is ok but really we should be doing one of the first two
+
+If all else fails, we can use the `panic!` macro to terminate a running program. 
 
 ```rust
 pub main() {
@@ -1124,12 +1134,18 @@ let data = read_data().unwrap();
 
 👀 Our code should no longer panic
 
-Our previous attempt at error handling shouldn’t be making it through any PR process. Just like Java Optional we shouldn’t be calling `.unwrap()` directly.
+Our previous attempt at error handling shouldn’t be making it through any PR process. Just like Java Optional we shouldn’t be calling `.unwrap()` directly. 
 
 Here we've panicked again but we could recover with some default data.
 
 ```rust
 let data = read_data().unwrap_or_else(|| panic!("Problem reading data"));
+```
+
+This is quite a common thing to want to do so there is a shorthand for this
+
+```rust 
+let data = read_data().expect("Problem reading data");
 ```
 
 Like in Java, quite often we don’t care to handle the error there and then and we’re happy to let it bubble up by sticking throws `FooException` on the signature. **When the function we’re in also returns a `Result`** Rust lets you bubble out the Err by using the `?` syntax.
@@ -1146,6 +1162,67 @@ match read_data() {
     Err(e) => println!("Encountered a problem: {}")
 }
 ```
+
+### Aliasing 
+
+When defining a custom error it is useful to use a type alias
+
+```rust
+type MyResult<T> = Result<T, MyErr>
+```
+
+so this  
+
+```rust
+pub fn foo() -> Result<String, MyErr> {}
+
+pub fn bar() -> Result<Vec<String>, MyErr> {}
+
+pub fn fizz() -> Result<(i32, i32), MyErr> {}
+```
+
+can be written
+
+```rust
+pub fn foo() -> MyResult<String> {}
+
+pub fn bar() -> MyResult<Vec<String>> {}
+
+pub fn fizz() -> MyResult<(i32, i32)> {}
+```
+
+This is to save you typing `MyErr`, which gets very boring very quick
+
+
+## Error Strategies 
+
+Really common in early days code to pick simple Error types
+
+- () void/unit
+- i32
+- String
+
+The other option in more serious programs is you model this more appropriately. We could have struct or a enum carrying round data about the failure. In that eventually there are broadly have 2 options:
+
+ - Single Error type for all
+ - Mulitple
+
+When using a single error type, it's common to use Enum. For example 
+
+```rust
+pub enum MyError {
+  User(String),
+  Db(i32),
+  Server(u8)
+}
+```
+
+## Failure Crate
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@TODO finish
+need exercise for this
 
 # Testing
 
