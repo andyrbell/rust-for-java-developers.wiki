@@ -1,5 +1,7 @@
 # Part 2
 
+We're going to build a command line application to browse the Devoxx Conference Schedule. We will use the [tui-rs])(https://github.com/fdehau/tui-rs) crate for the user interface and [reqwest](https://docs.rs/reqwest/0.9.18/reqwest/) to 
+
 ## Beef up your crates 
 
 🦀 Add the following 5 dependencies to your project in `Cargo.toml`
@@ -45,4 +47,58 @@ mod tests {
 
 # Structured data
 
-🦀 Convert each line read in from talks.txt into a `Talk` struct
+🦀 Convert each line read in from `talks.txt` into a `ScheduleItem` struct
+
+- Create a new submodule `model.rs` under the devoxx module (include it with pub mod in `mod.rs`). In here we'll put our domain model.
+- Create a `ScheduleItem` struct with two fields
+  - `talk_title`, an owned `String`
+  - `from_date`, a DateTime<Utc> from the `chrono` crate
+
+- Define the function in the devoxx module:
+
+```
+pub fn get_schedule_items() -> Result<Vec<ScheduleItem>, failure::Error> {
+    Ok(read_talks()?.iter().map(to_schedule).collect())
+}
+```
+
+- Implement the `to_schedule` function 
+  - Think about the signature, what should it be? 
+
+  <details>
+  <summary>Cheat</summary>
+  
+  ```rust
+    fn to_schedule(s :&String) -> ScheduleItem {
+    	!unimplemented!();
+    }
+
+  ```
+</details>
+
+  - The DateTime struct adheres to the `FromStr` trait, this method is key [DateTime::from_str(...)](https://docs.rs/chrono/0.4.9/chrono/struct.DateTime.html#impl-FromStr) 
+
+This test will help prove you're on the right track
+
+```rust 
+    #[test]
+    fn test_structured_data() {
+        let items = get_schedule_items();
+        assert_eq!(items.is_ok(), true);
+        if let Ok(items) = items {
+            assert_eq!(items.len(), 12);
+            assert_eq!(items.get(0).unwrap().talk_title, "Monty Python meets the Cloud of Doom");
+        }
+    }
+``` 
+
+# JSON
+
+🦀 Read in talk data from a file in JSON format  
+
+More skills required:
+ - lines() //iterators that called something else Lines, etc
+ - line.split(",").collect::<Vec<&str>>();
+ - FromStr triat
+ - Vec, collect 
+
