@@ -1,6 +1,6 @@
 # Part 2
 
-We're going to build a command line application to browse the Devoxx Conference Schedule. We will use the [tui-rs])(https://github.com/fdehau/tui-rs) crate for the user interface and [reqwest](https://docs.rs/reqwest/0.9.18/reqwest/) to 
+We're going to build a command line application to browse the Devoxx Conference Schedule. We will use the [tui-rs](https://github.com/fdehau/tui-rs) crate for the user interface and [reqwest](https://docs.rs/reqwest/0.9.18/reqwest/), an HTTP client to call the schedule API.
 
 ## Beef up your crates 
 
