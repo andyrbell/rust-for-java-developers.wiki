@@ -122,3 +122,19 @@ We can either work these into existing examples or a new section in part 1 for v
  - Vec, collect 
  - mapping error
 
+
+
+
+
+
+# tui-rs
+
+[tui-rs](https://github.com/fdehau/tui-rs) is like a component library for command line applications. It needs to use a backend library to handle the actual input and output to the terminal. For this we will use the [termion](https://github.com/redox-os/termion) backend. We won't need to go into too much detail about termion or the difference from tui-rs for this lab but you may wish to have a read through this [termion tutorial](https://ticki.github.io/blog/making-terminal-applications-in-rust-with-termion/) later. For now, it's enough to know that tui-rs is to termion perhaps loosely as JSF is to Servlets.
+
+🦀 Add the following dependencies to your `Cargo.toml`
+
+```
+[dependencies]
+termion = "1.5.3"
+tui = "0.6.2"
+```
