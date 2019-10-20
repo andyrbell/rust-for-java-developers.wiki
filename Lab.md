@@ -8,6 +8,7 @@ We're going to build a command line application to browse the Devoxx Conference 
 
 ```
 [dependencies]
+serde = { version = "1.0.94", features = ["derive"] }
 serde_json = "1.0.40"
 serde_derive = "1.0.94"
 failure = "0.1"
