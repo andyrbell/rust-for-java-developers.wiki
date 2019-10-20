@@ -50,7 +50,7 @@ mod tests {
 
 🦀 Convert each line read in from `talks.txt` into a `ScheduleItem` struct
 
-- Create a new submodule `model.rs` under the devoxx module (include it with pub mod in `mod.rs`). In here we'll put our domain model.
+- Create a new submodule `model.rs` under the devoxx module (include it with `pub mod model;` in `mod.rs`). In here we'll put our domain model.
 - Create a `ScheduleItem` struct with two fields
   - `talk_title`, an owned `String`
   - `from_date`, a DateTime<Utc> from the `chrono` crate
