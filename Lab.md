@@ -46,7 +46,7 @@ mod tests {
 }
 ```
 
-# Structured data
+## Structured data
 
 🦀 Convert each line read in from `talks.txt` into a `ScheduleItem` struct
 
@@ -67,7 +67,7 @@ pub fn get_schedule_items() -> Result<Vec<ScheduleItem>, failure::Error> {
   - Think about the signature, what should it be? 
 
   <details>
-  <summary>Cheat</summary>
+  <summary>Answer</summary>
   
   ```rust
     fn to_schedule(s :&String) -> ScheduleItem {
@@ -93,19 +93,76 @@ This test will help prove you're on the right track
     }
 ``` 
 
-# JSON
+## JSON
 
 🦀 Read in talk data from a file in JSON format  
 
 - Make a git commit
 
-👀 Take a look in `./devoxx/monday.json`. It contains information about a number of  conference talks, their times and some metadata. We are going to read in this file and build a `Vec` of `ScheduleItem` modelling just our two fields : `talk_title` & `from_date` (for now). 
+👀 Take a look in `./devoxx/monday.json`. It contains information about a number of  conference talks, their times and some metadata. 
+
+We are going to write a function which accepts a `day: &str` of "monday", tuesday" etc and build a `Vec` of `ScheduleItem` modelling just our two fields : `talk_title` & `from_date` (for now). 
 
 As you can see the by the first entry, the *talkTitle* can null. So we will need to handle this. The json properties are also in camelCase which we can't mirror in our code because the Rust compiler will complain.
 
-- Make the talk_tile optional with `Option`. This will break your previous efforts, you can choose to adopt your code to use `Option` or comment it out for now.  
+- The first step is to add the following attributes (annotations) to your struct:
+
+```rust
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct ScheduleItem {
+```
+- Make the talk_title optional changing to the type to wrap with `Option`. This will break your previous efforts, you can choose to adopt your code to use `Option` or comment it out for now.  
 - Create `get_talks_by_day` function to take a day of the week and return a `Vec<ScheduleItem>`  
-- Use the serde::from_str(...) to transform the file into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error`
+- Use the serde::from_str(...) to transform the file into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
+
+
+The following test will help prove the function is correct 
+
+```rust
+#[test]
+fn test_get_talks() {
+    let mon_talks = get_talks_by_day("monday");
+    assert_eq!(mon_talks.is_ok(), true);
+    let mut found_rust_lab = false;
+    let expected_title = Some(String::from("Rust for Java Developers"));
+    if let Ok(talks) = mon_talks {
+      
+        for talk in &talks {
+            match talk {
+                ScheduleItem { talk_title: title, .. } if title == &expected_title => found_rust_lab = true,
+                _ => ()
+            } ;
+        }
+
+    }
+    assert_eq!(found_rust_lab, true);
+}
+``` 
+
+## HTTP
+
+🦀 Use the Devoxx Conference API to populate `SchedulItem`s by day 
+
+Instead of reading the information about items in the schedule we can consume them from [public devoxx API](https://dvbe19.cfp.dev/api/public/schedules/monday). To do this we'll use the [reqwest](https://docs.rs/reqwest/0.9.18/reqwest/) crate.
+
+The endpoint we're interested in is:
+
+[https://dvbe19.cfp.dev/api/public/schedules/{day}](https://dvbe19.cfp.dev/api/public/schedules/monday)
+
+- Import the `reqwest` version *0.9.18* in the `cargo.toml`  
+- Create a new public function with signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
+`  
+- Construct the full url from the function input
+- Use the reqwest crate to fetch the info and marshal to a Vec<ScheduleItem>.
+
+<details>
+  <summary>Hint</summary>
+
+```rust
+reqwest::get(&request_url)?.json()?
+```
+</details>
 
 
 
@@ -114,7 +171,8 @@ As you can see the by the first entry, the *talkTitle* can null. So we will need
 
 
 
-## More skills required:
+
+### More skills required:
 We can either work these into existing examples or a new section in part 1 for vec! and operating with iterators
 
  - lines() //iterators that called something else Lines, etc
@@ -122,6 +180,7 @@ We can either work these into existing examples or a new section in part 1 for v
  - FromStr triat
  - Vec, collect 
  - mapping error
+ - .as_ref() for Option
 
 
 
