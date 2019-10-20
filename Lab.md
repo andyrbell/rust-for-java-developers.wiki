@@ -114,7 +114,8 @@ pub struct ScheduleItem {
 ```
 - Make the talk_title optional changing to the type to wrap with `Option`. This will break your previous efforts, you can choose to adopt your code to use `Option` or comment it out for now.  
 - Create `get_talks_by_day` function to take a day of the week and return a `Vec<ScheduleItem>` using the signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error>`
-- Use the serde::from_str(...) to transform the file into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
+- Read the file contents to a String as you did in the `read_talks()` function
+- Use the serde::from_str(...) to transform the file contents into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
 
 
 The following test will help prove the function is correct 
