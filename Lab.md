@@ -77,7 +77,7 @@ pub fn get_schedule_items() -> Result<Vec<ScheduleItem>, failure::Error> {
   ```
 </details>
 
-  - The DateTime struct adheres to the `FromStr` trait, this method is key [DateTime::from_str(...)](https://docs.rs/chrono/0.4.9/chrono/struct.DateTime.html#impl-FromStr) 
+  - The DateTime struct adheres to the `FromStr` trait, this method is key [DateTime::from_str(...)](https://docs.rs/chrono/0.4.9/chrono/struct.DateTime.html#impl-FromStr). You will need to import the trait with `use std::str::FromStr;` to make use of it.
 
 This test will help prove you're on the right track
 
