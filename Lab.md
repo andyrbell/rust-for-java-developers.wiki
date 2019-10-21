@@ -37,8 +37,9 @@ mod tests {
     
     #[test]
     fn test_read_talks() {
-        assert_eq!(read_talks().is_ok(), true); 
-        if let Ok(talks) = read_talks() {
+        let items = read_talks();
+        assert_eq!(items.is_ok(), true, "{:?}", items.err());
+        if let Ok(talks) = items {
             assert_eq!(talks.len(), 12);
             assert_eq!(&talks.get(0).unwrap()[..12], "Monty Python");
 
@@ -86,7 +87,7 @@ This test will help prove you're on the right track
     #[test]
     fn test_structured_data() {
         let items = get_schedule_items();
-        assert_eq!(items.is_ok(), true);
+        assert_eq!(items.is_ok(), true, "{:?}", items.err());
         if let Ok(items) = items {
             assert_eq!(items.len(), 12);
             assert_eq!(items.get(0).unwrap().talk_title, "Monty Python meets the Cloud of Doom");
@@ -127,7 +128,7 @@ The following test will help prove the function is correct
 #[test]
 fn test_get_talks() {
     let mon_talks = get_talks_by_day("monday");
-    assert_eq!(mon_talks.is_ok(), true);
+    assert_eq!(mon_talks.is_ok(), true, "{:?}", mon_talks.err());
     let mut found_rust_lab = false;
     let expected_title = Some(String::from("Rust for Java Developers"));
     if let Ok(talks) = mon_talks {
@@ -154,7 +155,7 @@ The endpoint we're interested in is:
 
 [https://dvbe19.cfp.dev/api/public/schedules/{day}](https://dvbe19.cfp.dev/api/public/schedules/monday)
 
-- Import the `reqwest` version *0.9.18* in the `cargo.toml`  
+- Add `reqwest` version *0.9.18* to the `[dependencies]` section in `cargo.toml`  
 - Create a new public function with signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
 `  
 - Construct the full url from the function input
