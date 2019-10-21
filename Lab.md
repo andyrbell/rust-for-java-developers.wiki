@@ -318,28 +318,177 @@ We won't go into the details of these files. They are taken from part of the [tu
 Create the file `src/ui/screen.rs` with the following content:
 
 <details>
-  <summary>event.rs</summary>
+  <summary>screen.rs</summary>
 
 ```rust
-TODO - WIP
+use std::io;
+use std::io::Write;
+
+use termion::event::Key;
+use termion::input::MouseTerminal;
+use termion::raw::IntoRawMode;
+use termion::screen::AlternateScreen;
+use tui::{Frame, Terminal};
+use tui::backend::{Backend, TermionBackend};
+use tui::layout::{Alignment, Constraint, Direction, Layout, Rect};
+use tui::style::{Color, Modifier, Style};
+use tui::widgets::{Block, Borders, Paragraph, SelectableList, Tabs, Text, Widget};
+
+use crate::ui::util::event::{Event, Events};
+
+pub fn run() -> Result<(), failure::Error> {
+    // Terminal initialization
+    let stdout = io::stdout().into_raw_mode()?;
+    let stdout = MouseTerminal::from(stdout);
+    let stdout = AlternateScreen::from(stdout);
+    let backend = TermionBackend::new(stdout);
+    let mut terminal = Terminal::new(backend)?;
+    terminal.hide_cursor()?;
+
+    // Key input events
+    let events = Events::new();
+
+    // render / event loop
+    loop {
+        draw(&mut terminal)?;
+
+        // stdout is buffered, flush it to see the effect immediately when hitting backspace.
+        io::stdout().flush().ok();
+
+        match events.next()? {
+            Event::Input(input) => match input {
+                Key::Ctrl('c') | Key::Ctrl('d') | Key::Char('q') => break,
+                _ => {}
+            },
+            Event::Tick => {
+
+            }
+        }
+    }
+    Ok(())
+}
+
+fn draw<B: Backend>(terminal: &mut Terminal<B>) -> Result<(), failure::Error> {
+    terminal.draw(|mut f| {
+        let chunks = Layout::default()
+            .direction(Direction::Vertical)
+            .margin(1)
+            .constraints(
+                [
+                    Constraint::Length(8), // banner
+                    Constraint::Length(3), // tabs
+                    Constraint::Min(20),   // main content
+                    Constraint::Length(1)  // search bar
+                ].as_ref()
+            )
+            .split(f.size());
+
+        let (banner_panel, tab_panel, main_panel, _search_panel) =
+            (chunks[0], chunks[1], chunks[2], chunks[3]);
+
+        draw_banner(&mut f, banner_panel);
+        draw_tabs(&mut f, tab_panel);
+        draw_main_content(&mut f, main_panel);
+
+    }).map_err(failure::Error::from)
+}
+
+fn draw_banner<B>(f: &mut Frame<B>, area: Rect)
+    where
+        B: Backend
+{
+    let banner = vec![Text::raw(String::from("Banner"))];
+
+    Paragraph::new(banner.iter())
+        .style(Style::default().fg(Color::White).bg(Color::Black))
+        .alignment(Alignment::Left)
+        .style(Style::default().fg(Color::Cyan))
+        .wrap(false)
+        .render(f, area);
+}
+
+fn draw_tabs<B>(f: &mut Frame<B>, area: Rect)
+    where
+        B: Backend
+{
+    Tabs::default()
+        .block(Block::default().borders(Borders::ALL).title("Day"))
+        .titles(&["Monday","Tuesday","Wednesday","Thursday", "Friday"])
+        .select(0)
+        .style(Style::default().fg(Color::Cyan))
+        .highlight_style(Style::default().fg(Color::Yellow))
+        .render(f, area);
+}
+
+fn draw_main_content<B>(f: &mut Frame<B>, area: Rect)
+    where
+        B: Backend
+{
+    let chunks = Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([
+            Constraint::Percentage(50), // master panel
+            Constraint::Percentage(50)  // detail panel
+        ].as_ref())
+        .split(area);
+
+    let (master, detail) = (chunks[0], chunks[1]);
+
+    draw_master(f, master);
+    draw_detail(f, detail);
+}
+
+fn draw_master<B>(f: &mut Frame<B>, area: Rect)
+    where
+        B: Backend
+{
+    let style = Style::default().fg(Color::White).bg(Color::Black);
+    SelectableList::default()
+        .block(Block::default().borders(Borders::ALL).title("Schedule"))
+        .items(&vec!["TODO: Talk titles"]) // TODO: get talk titles
+        .select(Some(0)) // TODO: get the currently selected talk
+        .style(style)
+        .highlight_style(style.bg(Color::LightGreen).fg(Color::White).modifier(Modifier::BOLD))
+        .highlight_symbol(">")
+        .render(f, area);
+}
+
+fn draw_detail<B>(f: &mut Frame<B>, area: Rect)
+    where
+        B: Backend
+{
+    let text = vec![
+        Text::raw(String::from("TODO: Talk details"))
+    ];
+
+    Paragraph::new(text.iter())
+        .block(Block::default().title("Details").borders(Borders::ALL))
+        .style(Style::default().fg(Color::White).bg(Color::Black))
+        .alignment(Alignment::Left)
+        .wrap(true)
+        .render(f, area);
+}
 ```
 
 </details>
 
-Create the file `src/ui/mod.rs` and include the `util` and `screen` modules:
+Create the file `src/ui/mod.rs` and include the `util`, `screen` and `app` modules:
 
 ```rust
 pub mod util;
 pub mod screen;
+pub mod app;
 ```
 
-Add the ui module to `src/main.rs`:
+Add the `ui` module to `src/main.rs`:
 
 ```rust
 mod ui;
 ```
 
 Scaffolding done. On with the show.
+
+## Skeleton App
 
 - Update the `main` function in `src/main.rs` to call the `run()` function in `screen.rs`
 - You will need to change the signature of `main()` to return a type that matches `run()`
