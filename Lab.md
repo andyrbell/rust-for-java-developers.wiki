@@ -172,7 +172,7 @@ reqwest::get(&request_url)?.json()?
 
 The following test re-uses the helper function from the previous section
 
-```[rust]
+```rust
     #[test]
     fn test_get_talks_api() {
         verify_get_talks(get_talks_by_day_api("monday"));
@@ -217,7 +217,7 @@ Create the files `src/ui/util/mod.rs` and `src/ui/util/event.rs` with the follow
 <details>
   <summary>mod.rs</summary>
 
-```[rust]
+```rust
 pub mod event;
 ```
 </details>
@@ -225,7 +225,7 @@ pub mod event;
 <details>
   <summary>event.rs</summary>
 
-```[rust]
+```rust
 use std::io;
 use std::sync::mpsc;
 use std::thread;
@@ -320,7 +320,7 @@ Create the file `src/ui/screen.rs` with the following content:
 <details>
   <summary>event.rs</summary>
 
-```[rust]
+```rust
 TODO - WIP
 ```
 
@@ -328,14 +328,14 @@ TODO - WIP
 
 Create the file `src/ui/mod.rs` and include the `util` and `screen` modules:
 
-```[rust]
+```rust
 pub mod util;
 pub mod screen;
 ```
 
 Add the ui module to `src/main.rs`:
 
-```[rust]
+```rust
 mod ui;
 ```
 
