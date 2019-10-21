@@ -28,7 +28,7 @@ The *serde* crates are for **ser**ialization/**de**serialization, the *failure* 
  - This will give string slices so you'll need to map to a `String`
  - `collect` to a `Vec`
 
-The following test module will help prove you're winning
+The following test module will help prove you're winning. Add this to your devoxx `mod.rs` module
  
 ```rust
 #[cfg(test)]
