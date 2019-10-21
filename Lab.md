@@ -109,6 +109,8 @@ As you can see the by the first entry, the *talkTitle* can null. So we will need
 - The first step is to add the following attributes (annotations) to your struct:
 
 ```rust
+use serde_derive::Deserialize;
+
 #[derive(Deserialize, Debug)]
 #[serde(rename_all = "camelCase")]
 pub struct ScheduleItem {
