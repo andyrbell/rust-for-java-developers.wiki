@@ -156,7 +156,7 @@ The endpoint we're interested in is:
 [https://dvbe19.cfp.dev/api/public/schedules/{day}](https://dvbe19.cfp.dev/api/public/schedules/monday)
 
 - Add `reqwest` crate version *0.9.18* to the `[dependencies]` section in `cargo.toml`  
-- Create a new public function with signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
+- Create a new public function with signature `pub fn get_talks_by_day_api(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
 `  
 - Construct the full url from the function input
 - Use the reqwest crate to fetch the info and marshal to a Vec<ScheduleItem>.
