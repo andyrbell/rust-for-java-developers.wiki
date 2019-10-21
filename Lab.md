@@ -122,27 +122,28 @@ pub struct ScheduleItem {
 - Use the serde::from_str(...) to transform the file contents into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
 
 
-The following test will help prove the function is correct 
+The following test and helper function will help prove the new function is correct 
 
 ```rust
-#[test]
-fn test_get_talks() {
-    let mon_talks = get_talks_by_day("monday");
-    assert_eq!(mon_talks.is_ok(), true, "{:?}", mon_talks.err());
-    let mut found_rust_lab = false;
-    let expected_title = Some(String::from("Rust for Java Developers"));
-    if let Ok(talks) = mon_talks {
-      
-        for talk in &talks {
-            match talk {
-                ScheduleItem { talk_title: title, .. } if title == &expected_title => found_rust_lab = true,
-                _ => ()
-            } ;
-        }
-
+    #[test]
+    fn test_get_talks() {
+        verify_get_talks(get_talks_by_day("monday"));
     }
-    assert_eq!(found_rust_lab, true);
-}
+
+    fn verify_get_talks(result: Result<Vec<ScheduleItem>, failure::Error>) {
+        assert_eq!(result.is_ok(), true, "{:?}", result.err());
+        let mut found_rust_lab = false;
+        let expected_title = Some(String::from("Rust for Java Developers"));
+        if let Ok(talks) = result {
+            for talk in &talks {
+                match talk {
+                    ScheduleItem { talk_title: title, .. } if title == &expected_title => found_rust_lab = true,
+                    _ => ()
+                };
+            }
+        }
+        assert_eq!(found_rust_lab, true);
+    }
 ``` 
 
 ## HTTP
@@ -156,7 +157,7 @@ The endpoint we're interested in is:
 [https://dvbe19.cfp.dev/api/public/schedules/{day}](https://dvbe19.cfp.dev/api/public/schedules/monday)
 
 - Add `reqwest` version *0.9.18* to the `[dependencies]` section in `cargo.toml`  
-- Create a new public function with signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
+- Create a new public function with signature `pub fn get_talks_by_day_api(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
 `  
 - Construct the full url from the function input
 - Use the reqwest crate to fetch the info and marshal to a Vec<ScheduleItem>.
@@ -169,6 +170,14 @@ reqwest::get(&request_url)?.json()?
 ```
 </details>
 
+The following test re-uses the helper function from the previous section
+
+```[rust]
+    #[test]
+    fn test_get_talks_api() {
+        verify_get_talks(get_talks_by_day_api("monday"));
+    }
+```
 
 
 
