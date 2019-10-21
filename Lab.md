@@ -4,7 +4,7 @@ We're going to build a command line application to browse the Devoxx Conference 
 
 ## Beef up your crates 
 
-🦀 Add the following 5 dependencies to your project in `Cargo.toml`
+🦀 Add the following dependencies to your project in `Cargo.toml`
 
 ```
 [dependencies]
