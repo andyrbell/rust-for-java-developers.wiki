@@ -22,13 +22,13 @@ The *serde* crates are for **ser**ialization/**de**serialization, the *failure* 
 🦀 Write a function in the `devoxx` module (`src/devoxx/mod.rs`) to read in data from `./devoxx-data/talks.txt` 
 
  - Create the `src/devoxx/mod.rs` file, then add the line `mod devoxx;` to the top of `src/main.rs` to include the new file in the module tree
- - Back in the `devoxx` module create a function to parse the data file line by line `pub fn read_talks() -> Result<Vec<String>, failure::Error>`
+ - Use the function signature `pub fn read_talks() -> Result<Vec<String>, failure::Error>`
  - [`fs::read_to_string`](https://doc.rust-lang.org/std/fs/fn.read_to_string.html) will help!
  - Split the String into lines using `.lines()`
  - This will give string slices so you'll need to map to a `String`
  - `collect` to a `Vec`
 
-The following test module will help prove you're winning. Add this to your devoxx `mod.rs` module
+The following test module will help prove you're winning
  
 ```rust
 #[cfg(test)]
@@ -55,7 +55,7 @@ mod tests {
 - Create a new submodule `model.rs` under the devoxx module (include it with `pub mod model;` in `mod.rs`). In here we'll put our domain model.
 - Create a `ScheduleItem` struct with two fields
   - `talk_title`, an owned `String`
-  - `from_date`, a DateTime\<Utc\> from the [`chrono`](https://docs.rs/chrono/0.4.9/chrono/) crate
+  - `from_date`, a DateTime<Utc> from the `chrono` crate
 
 - Define the function in the devoxx module:
 
@@ -119,7 +119,7 @@ pub struct ScheduleItem {
 - Make the talk_title optional changing to the type to wrap with `Option`. This will break your previous efforts, you can choose to adopt your code to use `Option` or comment it out for now.  
 - Create `get_talks_by_day` function to take a day of the week and return a `Vec<ScheduleItem>` using the signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error>`
 - Read the file contents to a String as you did in the `read_talks()` function
-- Use the serde_json::from_str(...) to transform the file contents into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
+- Use the serde::from_str(...) to transform the file contents into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
 
 
 The following test will help prove the function is correct 
@@ -155,8 +155,8 @@ The endpoint we're interested in is:
 
 [https://dvbe19.cfp.dev/api/public/schedules/{day}](https://dvbe19.cfp.dev/api/public/schedules/monday)
 
-- Add `reqwest` crate version *0.9.18* to the `[dependencies]` section in `cargo.toml`  
-- Create a new public function with signature `pub fn get_talks_by_day_api(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
+- Add `reqwest` version *0.9.18* to the `[dependencies]` section in `cargo.toml`  
+- Create a new public function with signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
 `  
 - Construct the full url from the function input
 - Use the reqwest crate to fetch the info and marshal to a Vec<ScheduleItem>.
@@ -186,7 +186,6 @@ We can either work these into existing examples or a new section in part 1 for v
  - Vec, collect 
  - mapping error
  - .as_ref() for Option
- - imports / intellij 
 
 
 
@@ -204,6 +203,7 @@ We can either work these into existing examples or a new section in part 1 for v
 termion = "1.5.3"
 tui = "0.6.2"
 ```
+## Scaffolding
 Create the files `src/ui/util/mod.rs` and `src/ui/util/event.rs` with the following contents:
 <details>
   <summary>mod.rs</summary>
@@ -305,3 +305,33 @@ impl Events {
 </details>
 
 We won't go into the details of these files. They are taken from part of the [tui-rs examples](https://github.com/fdehau/tui-rs/tree/master/examples/util) and are used to spawn a separate thread to capture keyboard input as events, which we will use to control our command-line application.
+
+Create the file `src/ui/screen.rs` with the following content:
+
+<details>
+  <summary>event.rs</summary>
+
+```[rust]
+TODO - WIP
+```
+
+</details>
+
+Create the file `src/ui/mod.rs` and include the `util` and `screen` modules:
+
+```[rust]
+pub mod util;
+pub mod screen;
+```
+
+Add the ui module to `src/main.rs`:
+
+```[rust]
+mod ui;
+```
+
+Scaffolding done. On with the show.
+
+- Update the `main` function in `src/main.rs` to call the `run()` function in `screen.rs`
+- You will need to change the signature of `main()` to return a type that matches `run()`
+
