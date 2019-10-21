@@ -55,7 +55,7 @@ mod tests {
 - Create a new submodule `model.rs` under the devoxx module (include it with `pub mod model;` in `mod.rs`). In here we'll put our domain model.
 - Create a `ScheduleItem` struct with two fields
   - `talk_title`, an owned `String`
-  - `from_date`, a DateTime<Utc> from the `chrono` crate
+  - `from_date`, a DateTime<Utc> from the [`chrono`](https://docs.rs/chrono/0.4.9/chrono/) crate
 
 - Define the function in the devoxx module:
 
