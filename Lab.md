@@ -186,6 +186,7 @@ We can either work these into existing examples or a new section in part 1 for v
  - Vec, collect 
  - mapping error
  - .as_ref() for Option
+ - imports / intellij 
 
 
 
