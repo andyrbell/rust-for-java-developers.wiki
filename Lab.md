@@ -315,7 +315,7 @@ impl Events {
 
 We won't go into the details of these files. They are taken from part of the [tui-rs examples](https://github.com/fdehau/tui-rs/tree/master/examples/util) and are used to spawn a separate thread to capture keyboard input as events, which we will use to control our command-line application.
 
-Create the file `src/ui/screen.rs` with the following content:
+Create the files `src/ui/screen.rs` and `src/ui/app.rs` with the following content:
 
 <details>
   <summary>screen.rs</summary>
@@ -334,6 +334,7 @@ use tui::layout::{Alignment, Constraint, Direction, Layout, Rect};
 use tui::style::{Color, Modifier, Style};
 use tui::widgets::{Block, Borders, Paragraph, SelectableList, Tabs, Text, Widget};
 
+use crate::ui::app::{App, Mode};
 use crate::ui::util::event::{Event, Events};
 
 pub fn run() -> Result<(), failure::Error> {
@@ -348,31 +349,69 @@ pub fn run() -> Result<(), failure::Error> {
     // Key input events
     let events = Events::new();
 
+    let mut app = App::new()?;
+
     // render / event loop
     loop {
-        draw(&mut terminal)?;
+        draw(&mut terminal, &app)?;
 
         // stdout is buffered, flush it to see the effect immediately when hitting backspace.
         io::stdout().flush().ok();
 
-        match events.next()? {
-            Event::Input(input) => match input {
-                Key::Ctrl('c') | Key::Ctrl('d') | Key::Char('q') => break,
-                _ => {}
-            },
-            Event::Tick => {
+        handle_events(&events, &mut app)?;
 
-            }
+        if app.should_quit {
+            break;
         }
     }
     Ok(())
 }
 
-fn draw<B: Backend>(terminal: &mut Terminal<B>) -> Result<(), failure::Error> {
+fn handle_events(events: &Events, app: &mut App) -> Result<(), failure::Error> {
+    match events.next()? {
+        Event::Input(input) => match input {
+            Key::Ctrl('c') | Key::Ctrl('d') => app.should_quit = true,
+            Key::Char('\t') => app.next_tab()?,
+            Key::Left => app.previous_tab()?,
+            Key::Right => app.next_tab()?,
+            Key::Down => app.next_talk(),
+            Key::Up => app.previous_talk(),
+            Key::Char('\n') if app.mode == Mode::Normal => {
+                if let Some(selected) = app.selected {
+                    if let Some(_talk) = app.talks.get(selected) {
+//                          pressed enter on a talk
+                    }
+                }
+            }
+            Key::Char('\n') if app.mode == Mode::Search => {
+                app.mode = Mode::Filtered;
+            }
+            Key::Char('/') => {
+                app.mode = Mode::Search;
+            }
+            Key::Esc => {
+                app.search_text = "".to_string();
+                app.mode = Mode::Normal
+            },
+            Key::Backspace if app.mode == Mode::Search => {
+                app.search_text.pop();
+            }
+            Key::Char(c) if app.mode == Mode::Search => {
+                app.search_text.push(c);
+            }
+            _ => {}
+        },
+        Event::Tick => {
+            app.advance();
+        }
+    }
+    Ok(())
+}
+
+fn draw<B: Backend>(terminal: &mut Terminal<B>, app: &App) -> Result<(), failure::Error> {
     terminal.draw(|mut f| {
         let chunks = Layout::default()
             .direction(Direction::Vertical)
-            .margin(1)
             .constraints(
                 [
                     Constraint::Length(8), // banner
@@ -387,8 +426,8 @@ fn draw<B: Backend>(terminal: &mut Terminal<B>) -> Result<(), failure::Error> {
             (chunks[0], chunks[1], chunks[2], chunks[3]);
 
         draw_banner(&mut f, banner_panel);
-        draw_tabs(&mut f, tab_panel);
-        draw_main_content(&mut f, main_panel);
+        draw_tabs(&mut f, tab_panel, app);
+        draw_main_content(&mut f, main_panel, app);
 
     }).map_err(failure::Error::from)
 }
@@ -397,7 +436,14 @@ fn draw_banner<B>(f: &mut Frame<B>, area: Rect)
     where
         B: Backend
 {
-    let banner = vec![Text::raw(String::from("Banner"))];
+    let banner = vec![
+        Text::raw(String::from(r#"________                                      _________      .__               .___    .__          "#) + "\n"),
+        Text::raw(String::from(r#"\______ \   _______  _________  ______  ___  /   _____/ ____ |  |__   ____   __| _/_ __|  |   ____  "#) + "\n"),
+        Text::raw(String::from(r#" |    |  \_/ __ \  \/ /  _ \  \/  /\  \/  /  \_____  \_/ ___\|  |  \_/ __ \ / __ |  |  \  | _/ __ \ "#) + "\n"),
+        Text::raw(String::from(r#" |    `   \  ___/\   (  <_> >    <  >    <   /        \  \___|   Y  \  ___// /_/ |  |  /  |_\  ___/ "#) + "\n"),
+        Text::raw(String::from(r#"/_______  /\___  >\_/ \____/__/\_ \/__/\_ \ /_______  /\___  >___|  /\___  >____ |____/|____/\___  >"#) + "\n"),
+        Text::raw(String::from(r#"        \/     \/                \/      \/         \/     \/     \/     \/     \/               \/ "#) + "\n")
+    ];
 
     Paragraph::new(banner.iter())
         .style(Style::default().fg(Color::White).bg(Color::Black))
@@ -407,20 +453,20 @@ fn draw_banner<B>(f: &mut Frame<B>, area: Rect)
         .render(f, area);
 }
 
-fn draw_tabs<B>(f: &mut Frame<B>, area: Rect)
+fn draw_tabs<B>(f: &mut Frame<B>, area: Rect, app: &App)
     where
         B: Backend
 {
     Tabs::default()
         .block(Block::default().borders(Borders::ALL).title("Day"))
         .titles(&["Monday","Tuesday","Wednesday","Thursday", "Friday"])
-        .select(0)
+        .select(app.day.num_days_from_monday() as usize)
         .style(Style::default().fg(Color::Cyan))
         .highlight_style(Style::default().fg(Color::Yellow))
         .render(f, area);
 }
 
-fn draw_main_content<B>(f: &mut Frame<B>, area: Rect)
+fn draw_main_content<B>(f: &mut Frame<B>, area: Rect, app: &App)
     where
         B: Backend
 {
@@ -434,26 +480,26 @@ fn draw_main_content<B>(f: &mut Frame<B>, area: Rect)
 
     let (master, detail) = (chunks[0], chunks[1]);
 
-    draw_master(f, master);
-    draw_detail(f, detail);
+    draw_master(f, master, app);
+    draw_detail(f, detail, app);
 }
 
-fn draw_master<B>(f: &mut Frame<B>, area: Rect)
+fn draw_master<B>(f: &mut Frame<B>, area: Rect, app: &App)
     where
         B: Backend
 {
     let style = Style::default().fg(Color::White).bg(Color::Black);
     SelectableList::default()
         .block(Block::default().borders(Borders::ALL).title("Schedule"))
-        .items(&vec!["TODO: Talk titles"]) // TODO: get talk titles
-        .select(Some(0)) // TODO: get the currently selected talk
+        .items(&app.talk_titles())
+        .select(app.selected)
         .style(style)
         .highlight_style(style.bg(Color::LightGreen).fg(Color::White).modifier(Modifier::BOLD))
         .highlight_symbol(">")
         .render(f, area);
 }
 
-fn draw_detail<B>(f: &mut Frame<B>, area: Rect)
+fn draw_detail<B>(f: &mut Frame<B>, area: Rect, app: &App)
     where
         B: Backend
 {
@@ -467,6 +513,129 @@ fn draw_detail<B>(f: &mut Frame<B>, area: Rect)
         .alignment(Alignment::Left)
         .wrap(true)
         .render(f, area);
+}
+```
+
+</details>
+
+
+<details>
+  <summary>app.rs</summary>
+
+```rust
+use chrono::{Weekday, DateTime, Utc};
+use chrono::Weekday::Mon;
+use crate::devoxx::model::ScheduleItem;
+use crate::devoxx::get_talks_by_day;
+use std::time::UNIX_EPOCH;
+
+#[derive(PartialEq)]
+pub enum Mode {
+    Normal,
+    Filtered,
+    Search
+}
+
+pub struct App {
+    pub day: Weekday,
+    pub talks: Vec<ScheduleItem>,
+    pub selected: Option<usize>,
+    pub search_text: String,
+    pub mode: Mode,
+    pub should_quit: bool
+}
+
+impl App {
+    pub fn new() -> Result<App, failure::Error> {
+        // TODO: load the talks
+        let talks = vec![
+            ScheduleItem {
+                talk_title: Some(String::from("TODO: load talks")),
+                from_date: DateTime::<Utc>::from(UNIX_EPOCH)
+            }
+        ];
+
+        Ok(App {
+            day : Weekday::Mon,
+            talks,
+            search_text: String::new(),
+            selected: Some(0),
+            mode : Mode::Normal,
+            should_quit: false
+        })
+    }
+
+    pub fn advance(&mut self) {
+        //tick
+    }
+
+    pub fn get_selected(&self) -> Option<&ScheduleItem> {
+        self.selected.map(|i |{
+            self.talks.get(i).unwrap()
+        })
+    }
+
+    pub fn talks(&self) -> Vec<&ScheduleItem> {
+        self.talks
+            .iter()
+            .filter(|&talk| self.filter(talk))
+            .collect()
+    }
+
+    pub fn talk_titles(&self) -> Vec<&str> {
+        // TODO: get the titles from self.talks()
+        self.talks()
+            .iter()
+            .map(|talk| talk.talk_title.as_ref().map_or("", String::as_str))
+            .collect()
+    }
+
+    fn filter(&self, talk: &ScheduleItem) -> bool {
+        // TODO: filter by &self.search_text
+       true
+    }
+
+    pub fn next_tab(&mut self) -> Result<(), failure::Error> {
+        let new_day = if self.day == Weekday::Fri { Weekday::Mon } else { self.day.succ() };
+        self.set_current_day(new_day)
+    }
+
+    pub fn previous_tab(&mut self) -> Result<(), failure::Error> {
+        let new_day = if self.day == Weekday::Mon { Weekday::Fri } else { self.day.pred() };
+        self.set_current_day(new_day)
+    }
+
+    fn set_current_day(&mut self, day: Weekday) -> Result<(), failure::Error>{
+        self.day = day;
+        // TODO: reload data
+
+        self.selected = Some(0);
+        Ok(())
+    }
+
+    pub fn next_talk(&mut self) {
+        self.selected = if let Some(selected) = self.selected {
+            if selected >= self.talks().len() - 1 {
+                Some(0)
+            } else {
+                Some(selected + 1)
+            }
+        } else {
+            Some(0)
+        }
+    }
+
+    pub fn previous_talk(&mut self) {
+        self.selected = if let Some(selected) = self.selected {
+            if selected > 0 {
+                Some(selected - 1)
+            } else {
+                Some(self.talks().len() - 1)
+            }
+        } else {
+            Some(0)
+        }
+    }
 }
 ```
 
@@ -492,4 +661,62 @@ Scaffolding done. On with the show.
 
 - Update the `main` function in `src/main.rs` to call the `run()` function in `screen.rs`
 - You will need to change the signature of `main()` to return a type that matches `run()`
+- From the command-line in the project directory, try `cargo run`
+- Hopefully you will see the start up but there are plenty of TODOs:
+  - The Day panel has a tab for each day of the conference. You can navigate between them using Tab or the Left and Right arrow keys. No data is refresh when navigating - we'll have to fix that.
+  - The Schedule panel will show a list of talks for that day that can be navigated using the Up and Down arrows but it is sadly empty at the moment
+  - The Details panel will show information about the selected talk from the Schedule panel but it's not there yet
+
+## Loading the schedule
+
+- Find the TODO in `App::new()` in `app.rs`
+- Use the `get_talks_by_day()` function you implement earlier to populate the list
+- Defaulting to Monday would seem sensible
+- There will be some blank lines in the list. Not everything has a title. Let's fix that.
+
+## More data
+
+There is plenty more fields in the json data that we are currently ignoring. Let's model some more of them in `ScheduleItem`.
+
+- Update the `ScheduleItem` struct fields as follows and also define the new structs `Tag` and `Speaker`:
+
+```rust
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct ScheduleItem {
+    pub talk_title: Option<String>,
+    pub talk_description: Option<String>,
+    pub tags: Option<Vec<Tag>>,
+    pub room_name: String,
+    pub from_date: DateTime<Utc>,
+    pub to_date: DateTime<Utc>,
+    pub session_type_name: Option<String>,
+    pub speakers: Option<Vec<Speaker>>,
+    pub timezone: String
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct Speaker {
+    pub id: u32,
+    pub first_name: String,
+    pub last_name: String,
+    pub company: Option<String>
+}
+
+#[derive(Deserialize, Debug)]
+pub struct Tag {
+    pub name: String
+}
+```
+
+- The new fields will break your `to_schedule` function in `src/devoxx/mod.rs`. 
+- Comment out or remove `to_schedule`, `get_schedule_items` and `test_structured_data` - they're no longer needed
+- Create an `impl` function for `ScheduleItem` called `get_title` with the signature `pub fn get_title(&self) -> &str`, which returns either `talk_title` if present or `session_type_name` that is there, and if neither are present just returns a blank string slice, "".
+- In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
+- `cargo run` the app. The blank lines in the list should be gone
+
+## Populating the details
+
+
 
