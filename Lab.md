@@ -813,3 +813,8 @@ It would be useful to see a description of the talk and maybe the speakers too. 
 
 ## Search those talks
 
+It would be nice to be able to search the talks for something of interest.
+
+- Find the TODO in the `filter` function in `app.rs`
+- Compare the value of `&self.search_text` with the `ScheduleItem` talk_title. Return true if the search_text appears in the title, otherwise false
+- If the search_text is empty just return true
