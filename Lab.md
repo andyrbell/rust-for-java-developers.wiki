@@ -696,10 +696,16 @@ Scaffolding done. On with the show.
 - Update the `main` function in `src/main.rs` to call the `run()` function in `screen.rs`
 - You will need to change the signature of `main()` to return a type that matches `run()`
 - From the command-line in the project directory, try `cargo run`
-- Hopefully you will see the start up but there are plenty of TODOs:
-  - The Day panel has a tab for each day of the conference. You can navigate between them using Tab or the Left and Right arrow keys. No data is refresh when navigating - we'll have to fix that.
-  - The Schedule panel will show a list of talks for that day that can be navigated using the Up and Down arrows but it is sadly empty at the moment
-  - The Details panel will show information about the selected talk from the Schedule panel but it's not there yet
+
+You should now have something that looks like this 
+
+(<kbd>Ctrl</kbd><kbd>C</kbd> to quit)
+
+There are plenty of TODOs:  
+
+  👀 The Day panel has a tab for each day of the conference. You can navigate between them using Tab or the Left and Right arrow keys. No data is refresh when navigating we'll have to fix that.  
+  👀 The Schedule panel will show a list of talks for that day that can be navigated using the Up and Down arrows but it is sadly empty at the moment.  
+  👀 The Details panel will show information about the selected talk from the Schedule panel but it's not there yet.  
 
 ## Loading the schedule
 
