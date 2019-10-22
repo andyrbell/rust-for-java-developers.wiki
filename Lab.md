@@ -718,5 +718,53 @@ pub struct Tag {
 
 ## Populating the details
 
+- Find the TODO in the `draw_detail` function in `screen.rs`
+- Get the currently selected (in the Schedule list) talk using `app.get_selected()`, which returns an `Option` so you'll need to `match` on it or otherwise unwrap it.
+- Try writing some details of the talk to the existing `text` Vector. The title, room and from and to dates seems like the minimum required to be useful.
 
+<details>
+  <summary>Hint</summary>
 
+```rust
+            Text::styled(format!("Title: {}\n", talk.get_title()), Style::default().fg(Color::Yellow)),
+            Text::raw(String::from("\n")),
+            Text::raw(format!("Room : {}\n", talk.room_name)),
+            Text::raw(format!("From : {}\n", talk.from_date)),
+            Text::raw(format!("To   : {}\n", talk.to_date))
+```
+</details>
+
+- `cargo run` the app again. We should now be able to navigate the list and display the details of the talks
+
+## Temporal anomaly
+
+You may have noticed that the from and to dates are in UTC. That's not going to work in Antwerp.
+
+- Add two more `impl` functions to `ScheduleItem`: `local_from_date` and `local_to_date`
+- The functions should use chrono_tz::Tz to parse the `timezone` field of `ScheduleItem` then apply that `Tz` to the `from_date` and `to_date`, respectively.
+- For extra credit, convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
+
+## More details please
+
+It would be useful to see a description of the talk and maybe the speakers too. The description is an `Option<String>` which is something we've dealt with before. The speakers are a bit trickier as it's an `Option<Vec<Speaker>>`.
+
+- Add a `speaker_names` `impl` function to `ScheduleItem` with the signature `pub fn speaker_names(&self) -> String`
+- Get the full name of each speaker for the talk by `format!`ing the first and last name with a space in between, then joining the full names, comma-delimited where there are multiple speakers for a talk
+
+<details>
+  <summary>Cheat</summary>
+
+```rust
+    pub fn speaker_names(&self) -> String {
+        self.speakers.as_ref()
+            .map(|speakers| speakers.iter()
+                .map(|speaker| format!("{} {}", speaker.first_name, speaker.last_name))
+                .collect::<Vec<String>>()
+                .join(", "))
+            .unwrap_or(String::new())
+    }
+```
+</details>
+
+- Add another `impl` function to `ScheduleItem` to get the description if present, otherwise a blank &str slice, "".
+- Update `draw_detail` to add the description and speakers to the details panel
