@@ -1,10 +1,12 @@
 # Part 2
 
+
+
 We're going to build a command line application to browse the Devoxx Conference Schedule. We will use the [tui-rs](https://github.com/fdehau/tui-rs) crate for the user interface and [reqwest](https://docs.rs/reqwest/0.9.18/reqwest/), an HTTP client to call the schedule API.
 
 ## Beef up your crates 
 
-<img style="float: right;" align="right" src="./crate.png"/>
+<img style="float: right;" align="right" width="150" src="./crate.png"/>
 
 🦀 Add the following dependencies to your project in `Cargo.toml`
 
@@ -828,3 +830,7 @@ It would be nice to be able to search the talks for something of interest.
 - Find the TODO in the `filter` function in `app.rs`
 - Compare the value of `&self.search_text` with the `ScheduleItem` talk_title. Return true if the search_text appears in the title, otherwise false
 - If the search_text is empty just return true
+
+<p align="center">
+  <img align="center" src="./ferris.gif"/>
+</p>
