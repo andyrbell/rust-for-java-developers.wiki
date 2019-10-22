@@ -4,6 +4,8 @@ We're going to build a command line application to browse the Devoxx Conference 
 
 ## Beef up your crates 
 
+<img style="float: right;" src="./crate.png"/>
+
 🦀 Add the following dependencies to your project in `Cargo.toml`
 
 ```
@@ -698,6 +700,8 @@ Scaffolding done. On with the show.
 - From the command-line in the project directory, try `cargo run`
 
 You should now have something that looks like this 
+
+<img src="./skeleton.png"/>
 
 (<kbd>Ctrl</kbd><kbd>C</kbd> to quit)
 
