@@ -336,6 +336,7 @@ use tui::widgets::{Block, Borders, Paragraph, SelectableList, Tabs, Text, Widget
 
 use crate::ui::app::{App, Mode};
 use crate::ui::util::event::{Event, Events};
+use termion::cursor::Goto;
 
 pub fn run() -> Result<(), failure::Error> {
     // Terminal initialization
@@ -408,7 +409,7 @@ fn handle_events(events: &Events, app: &mut App) -> Result<(), failure::Error> {
     Ok(())
 }
 
-fn draw<B: Backend>(terminal: &mut Terminal<B>, app: &App) -> Result<(), failure::Error> {
+fn draw<B: Backend + std::io::Write>(terminal: &mut Terminal<B>, app: &App) -> Result<(), failure::Error> {
     terminal.draw(|mut f| {
         let chunks = Layout::default()
             .direction(Direction::Vertical)
@@ -422,14 +423,36 @@ fn draw<B: Backend>(terminal: &mut Terminal<B>, app: &App) -> Result<(), failure
             )
             .split(f.size());
 
-        let (banner_panel, tab_panel, main_panel, _search_panel) =
+        let (banner_panel, tab_panel, main_panel, search_panel) =
             (chunks[0], chunks[1], chunks[2], chunks[3]);
 
         draw_banner(&mut f, banner_panel);
         draw_tabs(&mut f, tab_panel, app);
+        draw_search_bar(&mut f, search_panel, &app);
         draw_main_content(&mut f, main_panel, app);
 
-    }).map_err(failure::Error::from)
+    }).map_err(failure::Error::from)?;
+    manage_cursor(terminal, app)
+}
+
+fn manage_cursor<B>(terminal: &mut Terminal<B>, app: &App) -> Result<(), failure::Error>
+    where
+        B: Backend + std::io::Write
+{
+    if let Ok(rect) = terminal.size() {
+        write!(
+            terminal.backend_mut(),
+            "{}",
+            Goto((app.search_text.len() +2 ) as u16, rect.height  as u16)
+        )?;
+    }
+
+    if app.mode == Mode::Search {
+        terminal.show_cursor()?;
+    } else {
+        terminal.hide_cursor()?;
+    }
+    Ok(())
 }
 
 fn draw_banner<B>(f: &mut Frame<B>, area: Rect)
@@ -513,6 +536,17 @@ fn draw_detail<B>(f: &mut Frame<B>, area: Rect, app: &App)
         .alignment(Alignment::Left)
         .wrap(true)
         .render(f, area);
+}
+
+fn draw_search_bar<B>(f: &mut Frame<B>, area: Rect, app: &App)
+    where
+        B: Backend
+{
+    if app.mode == Mode::Search || app.mode == Mode::Filtered {
+        Paragraph::new([Text::raw(format!("/{}", app.search_text))].iter())
+            .style(Style::default().fg(Color::Yellow))
+            .render(f, area);
+    }
 }
 ```
 
@@ -776,4 +810,6 @@ It would be useful to see a description of the talk and maybe the speakers too. 
 - Create a function in `src/devoxx/mod.rs` called get_talks_by_weekday with the signature `pub fn get_talks_by_weekday(day: &Weekday, offline: bool) -> Result<Vec<ScheduleItem>, failure::Error>`
 - This function should `match` the `Weekday` to the appropriate day name, `Weekday::Mon => "monday"` etc, and then call `get_talks_by_day`
 - Spin up the app with `cargo run`, and you should now be able to use Tab or the Left and Right arrow keys to navigate the days of the schedule
+
+## Search those talks
 
