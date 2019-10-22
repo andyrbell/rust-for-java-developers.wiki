@@ -4,7 +4,7 @@ We're going to build a command line application to browse the Devoxx Conference 
 
 ## Beef up your crates 
 
-<img style="float: right;" src="./crate.png"/>
+<img style="float: right;" align="right" src="./crate.png"/>
 
 🦀 Add the following dependencies to your project in `Cargo.toml`
 
