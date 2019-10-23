@@ -202,7 +202,8 @@ We can either work these into existing examples or a new section in part 1 for v
 
  - lines() //iterators that called something else Lines, etc
  - line.split(",").collect::<Vec<&str>>();
- - FromStr triat
+ - FromStr trait
+ - .as_str()
  - Vec, collect 
  - mapping error
  - .as_ref() for Option
@@ -765,8 +766,15 @@ pub struct Tag {
 
 - The new fields will break your `to_schedule` function in `src/devoxx/mod.rs`. 
 - Comment out or remove `to_schedule`, `get_schedule_items` and `test_structured_data` - they're no longer needed
+
+Some 'talks' in the API are placeholders for things like lunch and breaks. They dont have `talk_title`s, they're better described by `session_type_name`. We can create a method that abstracts this wrinkle. 
+
 - Create an `impl` function for `ScheduleItem` called `get_title` with the signature `pub fn get_title(&self) -> &str`, which returns either `talk_title` if present or `session_type_name` that is there, and if neither are present just returns a blank string slice, "".
 - In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
+- 🔎 There are few ways to do this 
+  - Nested `match` operators
+  - `if let` syntax
+  - `match` that destructures the struct
 - `cargo run` the app. The blank lines in the list should be gone
 
 ## Populating the details
@@ -779,11 +787,11 @@ pub struct Tag {
   <summary>Hint</summary>
 
 ```rust
-            Text::styled(format!("Title: {}\n", talk.get_title()), Style::default().fg(Color::Yellow)),
-            Text::raw(String::from("\n")),
-            Text::raw(format!("Room : {}\n", talk.room_name)),
-            Text::raw(format!("From : {}\n", talk.from_date)),
-            Text::raw(format!("To   : {}\n", talk.to_date))
+Text::styled(format!("Title: {}\n", talk.get_title()), Style::default().fg(Color::Yellow)),
+Text::raw(String::from("\n")),
+Text::raw(format!("Room : {}\n", talk.room_name)),
+Text::raw(format!("From : {}\n", talk.from_date)),
+Text::raw(format!("To   : {}\n", talk.to_date))
 ```
 </details>
 
@@ -791,11 +799,11 @@ pub struct Tag {
 
 ## Temporal anomaly
 
-You may have noticed that the from and to dates are in UTC. That's not going to work in Antwerp.
+You may have noticed that the from and to dates are in UTC. It would be better if times were local to Antwerp.
 
 - Add two more `impl` functions to `ScheduleItem`: `local_from_date` and `local_to_date`
-- The functions should use chrono_tz::Tz to parse the `timezone` field of `ScheduleItem` then apply that `Tz` to the `from_date` and `to_date`, respectively.
-- For extra credit, convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
+- The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `ScheduleItem` then apply that `Tz` to the `from_date` and `to_date`, respectively.
+- Convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
 
 ## More details please
 
