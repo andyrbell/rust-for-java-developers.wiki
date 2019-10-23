@@ -816,14 +816,14 @@ It would be useful to see a description of the talk and maybe the speakers too. 
   <summary>Cheat</summary>
 
 ```rust
-    pub fn speaker_names(&self) -> String {
-        self.speakers.as_ref()
-            .map(|speakers| speakers.iter()
-                .map(|speaker| format!("{} {}", speaker.first_name, speaker.last_name))
-                .collect::<Vec<String>>()
-                .join(", "))
-            .unwrap_or(String::new())
-    }
+pub fn speaker_names(&self) -> String {
+    self.speakers
+        .unwrap_or_default()
+        .iter()
+        .map(|s| format!("{} {}",s.first_name, s.last_name))
+        .collect::<Vec<String>>()
+        .join(", ")
+}
 ```
 </details>
 
