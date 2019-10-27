@@ -717,7 +717,7 @@ You should now have something that looks like this
 
 There are plenty of TODOs:  
 
-  👀 The Day panel has a tab for each day of the conference. You can navigate between them using Tab or the Left and Right arrow keys. No data is refresh when navigating we'll have to fix that.  
+  👀 The Day panel has a tab for each day of the conference. You can navigate between them using Tab or the Left and Right arrow keys. No data is refreshed when navigating - we'll have to fix that.  
   👀 The Schedule panel will show a list of talks for that day that can be navigated using the Up and Down arrows but it is sadly empty at the moment.  
   👀 The Details panel will show information about the selected talk from the Schedule panel but it's not there yet.  
 
