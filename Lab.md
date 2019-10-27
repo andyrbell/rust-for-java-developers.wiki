@@ -804,6 +804,7 @@ You may have noticed that the from and to dates are in UTC. It would be better i
 - Add two more `impl` functions to `ScheduleItem`: `local_from_date` and `local_to_date`
 - The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `ScheduleItem` then apply that `Tz` to the `from_date` and `to_date`, respectively.
 - Convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
+- Update `draw_detail` to use these new date functions
 
 ## More details please
 
