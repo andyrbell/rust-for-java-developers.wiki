@@ -116,7 +116,7 @@ This test will help prove you're on the right track
 
 We are going to write a function which accepts a `day: &str` of "monday", tuesday" etc and build a `Vec` of `ScheduleItem` modelling just our two fields : `talk_title` & `from_date` (for now). 
 
-As you can see the by the first entry, the *talkTitle* can null. So we will need to handle this. The json properties are also in camelCase which we can't mirror in our code because the Rust compiler will complain.
+As you can see the by the first entry, the *talkTitle* can be null. So we will need to handle this. The json properties are also in camelCase which we can't mirror in our code because the Rust compiler will complain.
 
 - The first step is to add the following attributes (annotations) to your struct:
 
