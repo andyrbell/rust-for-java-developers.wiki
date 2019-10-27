@@ -726,7 +726,7 @@ There are plenty of TODOs:
 - Find the TODO in `App::new()` in `app.rs`
 - Use the `get_talks_by_day()` function you implement earlier to populate the list
 - Defaulting to Monday would seem sensible
-- There will be some blank lines in the list. Not everything has a title. Let's fix that.
+- There will be some blank lines in the list. Not everything has a title. Let's fix that in the next section.
 
 ## More data
 
