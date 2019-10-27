@@ -45,11 +45,11 @@ Lets dive in with the primitive types
 🦀 Update the `println!` macro to output the variable `i`  
 🦀 On the next line after the declaration of `i`, increment it by 1 `i += 1;`
 
-The compiler complains becase **Rust is immutable by default**
+The compiler complains because **Rust is immutable by default**
 
 🦀 Make the variable mutable `let mut i = 1;`
 
-Integer defaults to `i32`, we can declare this explictly: 
+Integer defaults to `i32`, we can declare this explicitly: 
 
 `let mut i : i32 = 1;`
 
@@ -255,7 +255,7 @@ fn main() {
 
     makes_copy(x);                  // x would move into the function,
                                     // but i32 is Copy, so it's okay to still
-                                    // use x afterward
+                                    // use x afterwards
 
 } // Here, x goes out of scope, then s. But because s's value was moved, nothing
   // special happens.
@@ -386,7 +386,7 @@ public Conference {
 
 🦀 Go ahead and define the `Conference` struct  
 
-What’s that `&self` doing in there? Great question! Rust methods that want access to the data held in the struct have a special first param. It’s very similar to the `this` keyword in Java however it also it is also signifying that this is a readonly method. 
+What’s that `&self` doing in there? Great question! Rust methods that want access to the data held in the struct have a special first param. It’s very similar to the `this` keyword in Java however it also it is also signifying that this is a read-only method. 
 
 
 🦀 Make an instance of a conference:  
@@ -427,7 +427,7 @@ Associated functions are used as constructors because **Rust doesn't have dedica
 
 🦀 Add a constructor to the `Conference` `impl`:
 
-```ruat
+```rust
 pub fn new(name: &String) -> Conference {
   Conference { name: name.clone(), capacity: 0 }
 }
@@ -472,7 +472,7 @@ public enum FoodOption {
 let salad = FoodOption::Salad;
 ```
 
-One thing interesting about Rust enums is that like Java they can hold data, however that data doesn’t need to be homogenous 🤯. This allows for code like this 
+One thing interesting about Rust enums is that like Java they can hold data, however that data doesn’t need to be homogeneous 🤯. This allows for code like this 
 
 ```rust
 enum FoodOption {
@@ -714,7 +714,7 @@ String s = "Good ol' Java String";
 ```
 </pre></td></tr></table>
 
-Unlike Java **there are two main types of string in Rust**. [`String`](https://doc.rust-lang.org/std/string/struct.String.html) in Rust is akin to StringBuffer in Java. It’s heap allocated. A mutable dynamic thing. 
+Unlike Java **there are two main types of string in Rust**. [`String`](https://doc.rust-lang.org/std/string/struct.String.html) in Rust is akin to StringBuilder in Java. It’s heap allocated. A mutable dynamic thing. 
 
 By comparison we have [`str`](https://doc.rust-lang.org/std/primitive.str.html). It is a primitive type however we only ever interact with it in its borrowed form: `&str` (pronounced: *string slice*).  It has a fixed size and is immutable. If you need a mutable string, use a `String` instead.
 
@@ -791,7 +791,7 @@ let answer = foo.chars().nth(0);
 
 ## Deref Coercion (TODO: remove?)
 
-### Derefencing
+### Dereferencing
 ```rust
     let x = 5;
     let y = &x;
@@ -816,7 +816,7 @@ fn hello(name: &str) {
 
 Invoke 
 
-```
+```rust
     let m = String::from("Rust");
     hello(&m);
 ```
@@ -886,7 +886,7 @@ The match expression has a series of match arms 💪🏻💪🏻. Each match arm
 
 This is required because like Java 13's much improved switch expression, **the match operator is exhaustive**.
 
-🦀 Use the match operator to complete the [`filter_map`](https://doc.rust-lang.org/core/iter/trait.Iterator.html#method.filter_map) function so that all uppercase chars are exluded and all remaining chars are converted to uppercase. Don't exclude '!'.
+🦀 Use the match operator to complete the [`filter_map`](https://doc.rust-lang.org/core/iter/trait.Iterator.html#method.filter_map) function so that all uppercase chars are excluded and all remaining chars are converted to uppercase. Don't exclude '!'.
 
 ```rust
 let random_chars = &['T','a','G','b','c','X','A','d','R','R','e','Z','f','g','!'];
@@ -1015,7 +1015,7 @@ Notice there’s no unit tests in the tests folder. In Rust the convention is pl
  
 🦀 Create a folder `devoxx` under `$PROJECT/src/`    
 🦀 Create a file `mod.rs` under `devoxx`    
-🦀 Write a **public** (`pub`) function `hello` in the file that `println` some arbitary text  
+🦀 Write a **public** (`pub`) function `hello` in the file that `println` some arbitrary text  
 🦀 In the main.rs, after the import declarations drop in `use devoxx`  
 🦀 Call the `hello` function from the `main`:
 
@@ -1080,7 +1080,7 @@ We'll come back to this style when come to test modules
 ## Path
 
  - A way of referencing code within modules and crates
- - Similar to specifying a full qualified classname or an import in Java
+ - Similar to specifying a full qualified class name or an import in Java
 
 
 # Error Handling 
@@ -1205,7 +1205,7 @@ Really common in early days code to pick simple Error types
 The other option in more serious programs is you model this more appropriately. We could have struct or a enum carrying round data about the failure. In that eventually there are broadly have 2 options:
 
  - Single Error type for all
- - Mulitple
+ - Multiple
 
 When using a single error type, it's common to use Enum. For example 
 
