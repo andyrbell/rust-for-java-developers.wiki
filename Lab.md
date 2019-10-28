@@ -207,6 +207,8 @@ tui = "0.6.2"
 
 ### 6.1 - Skeleton App
 
+🦀 Spin up the starter project
+
 - From the command-line in the project directory, try `cargo run`
 
 You should have something that looks like this 
@@ -223,6 +225,8 @@ There are plenty of TODOs:
 
 ### 6.2 - Loading the schedule
 
+🦀 Populate the list of talk titles in the schedule panel
+
 - Find the TODO in `App::new()` in `app.rs`
 - Use the `get_talks_by_weekday()` in the devoxx module to populate the list
   - it takes a `chrono::Weekday` and an offline bool, which we will make use of in a later section. For now just pass it through along with the Weekday
@@ -234,7 +238,9 @@ There are plenty of TODOs:
 
 ### 6.3 - A talk with no name
 
-Some 'talks' in the API are placeholders for things like lunch and breaks. They don't have `talk_title`s; they're better described by `session_type_name`. We can create a method that abstracts this wrinkle. 
+👀 Some 'talks' in the API are placeholders for things like lunch and breaks. They don't have `talk_title`s; they're better described by `session_type_name`. We can create a method that abstracts this wrinkle. 
+
+🦀 Add a function to get the title or session type name of the talk
 
 - Find the `impl` function for `Talk` called `get_title` with the signature `pub fn get_title(&self) -> &str`.
 - Implement to return either `talk_title`, `session_type_name` or, if neither are present, a blank string slice, "".
@@ -248,6 +254,8 @@ Some 'talks' in the API are placeholders for things like lunch and breaks. They 
 <img src="./devoxx_schedule_get_title.png" alt="Screenshot of the command-line application now loading the full list of titles"/>
 
 ### 6.4 - Populating the details
+
+🦀 Display information about the talk in the detail panel
 
 - Find the TODO in the `draw_detail` function in `screen.rs`
 - There is a `match` on the `Option` returned by `app.get_selected()` (the currently selected talk in the list) but it is incomplete.
@@ -272,7 +280,9 @@ Text::raw(format!("To   : {}\n", talk.to_date))
 
 ### 6.5 - Temporal anomaly
 
-You may have noticed that the from and to dates are in UTC. It would be better if times were local to Antwerp.
+👀 You may have noticed that the from and to dates are in UTC. It would be better if times were local to Antwerp.
+
+🦀 Display the dates in a more Human-friendly format with the correct timezone
 
 - Find the `local_from_date` and `local_to_date` functions in `impl Talk`
 - The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `Talk` then apply that `Tz` to the `from_date` and `to_date`, respectively.
@@ -283,7 +293,9 @@ You may have noticed that the from and to dates are in UTC. It would be better i
 
 ### 6.6 - More details please
 
-It would be useful to see a description of the talk and maybe the speakers too. The description is an `Option<String>` which is something we've dealt with before. The speakers are a bit trickier as it's an `Option<Vec<Speaker>>`.
+👀 It would be useful to see a description of the talk and maybe the speakers too. The description is an `Option<String>` which is something we've dealt with before. The speakers are a bit trickier as it's an `Option<Vec<Speaker>>`.
+
+🦀 Add speakers and description to the detail panel
 
 - Find the `speaker_names` function in `impl Talk`, with the signature `pub fn speaker_names(&self) -> String`
 - Implement to get the full name of each speaker for the talk by `format!`ing the first and last name with a space in between, then joining the full names, comma-delimited where there are multiple speakers for a talk
@@ -310,13 +322,17 @@ pub fn speaker_names(&self) -> String {
 
 ### 6.7 - Fix the tabs
 
+🦀 Load the talks for the selected day when navigating between tabs
+
 - Find the TODO in the `set_current_day` function of `app.rs`
 - At this point, we have a `Weekday` enum and we need to call the `get_talks_by_weekday` function as we did in `App::new()`
 - Spin up the app with `cargo run`, and you should now be able to use Tab or the Left and Right arrow keys to navigate the days of the schedule
 
 ### 6.8 - Search those talks
 
-It would be nice to be able to search the talks for something of interest.
+👀 It would be nice to be able to search the talks for something of interest.
+
+🦀 Implement a search across the titles of the talk list
 
 - Find the `TODO a filter function for search talk titles` marker in `app.rs`
 - Implement a `filter` function that take a reference to a `Talk` and returns a `bool`
@@ -327,20 +343,30 @@ It would be nice to be able to search the talks for something of interest.
 
 ### 6.9 - Offline or not
 
-Earlier you saw that we are passing an `offline` flag to `get_talks_by_weekday`
+🦀 Use the command-line argument `--offline` to switch between the local file-based data and the remote api
+  
+👀 Earlier you saw that we are passing an `offline` flag to `get_talks_by_weekday`.
+👀 Have a look at the Options struct in `main.rs`. The `structopt` crate is used to generate the argument parsing logic from this struct and its attributes.
 
-- Update that function to make use of the offline flag, and call `get_talks_by_day_file` if true, otherwise `get_talks_by_day_api`
+- Try running `cargo run -- --help`. `structopt` has generated the help and usage information as well. Nice.
+
+- Update the `get_talks_by_weekday` function to make use of the offline flag, and call `get_talks_by_day_file` if true, otherwise `get_talks_by_day_api`
 - Run `cargo run` and try switching between tabs using the left / right arrows key or tab. It should be a bit slower now we are calling the real API.
 - Now try running `cargo run -- --offline` to see the difference.
+
+### Build for release
+
+### Run the release binary
 
 ## Section 7 - Wrap-up
 
 That's it for this lab. Hope you have enjoyed it.
 
-Here are some suggestions for further ways to improve the app (PRs welcome):
+🦀 Here are some suggestions for further ways to improve the app (PRs welcome):
 
 - Cache the api data
 - Load the api data on start up
+- Search the talk description, tags, speakers, etc as well as the title
 - Search across all days, not just the currently selected one
 - Use the async/await api
 
