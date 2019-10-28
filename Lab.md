@@ -304,13 +304,35 @@ pub fn speaker_names(&self) -> String {
 - At this point, we have a `Weekday` enum and we need to call the `get_talks_by_weekday` function as we did in `App::new()`
 - Spin up the app with `cargo run`, and you should now be able to use Tab or the Left and Right arrow keys to navigate the days of the schedule
 
-## Search those talks
+## 6.8 - Search those talks
 
 It would be nice to be able to search the talks for something of interest.
 
-- Find the TODO in the `filter` function in `app.rs`
-- Compare the value of `&self.search_text` with the `ScheduleItem` talk_title. Return true if the search_text appears in the title, otherwise false
+- Find the `TODO a filter function for search talk titles` marker in `app.rs`
+- Implement a `filter` function that take a reference to a `Talk` and returns a `bool`
+- Compare the value of `&self.search_text` with the `Talk` talk_title. Return true if the search_text appears in the title, otherwise false
 - If the search_text is empty just return true
+- Update the default Text output message in `draw_detail`, otherwise we will still display "TODO: Talk details" when there are no search results
+- `cargo run` again, press "/" to enter search mode then search for your favourite topics: Docker, k8s, Quarkus....Rust...?
+
+## 6.9 - Offline or not
+
+Earlier you saw that we are passing an `offline` flag to `get_talks_by_weekday`
+
+- Update that function to make use of the offline flag, and call `get_talks_by_day_file` if true, otherwise `get_talks_by_day_api`
+- Run `cargo run` and try switching between tabs using the left / right arrows key or tab. It should be a bit slower now we are calling the real API.
+- Now try running `cargo run -- --offline` to see the difference.
+
+# Section 7 - Wrap-up
+
+That's it for this lab. Hope you have enjoyed it.
+
+Here are some suggestions for further ways to improve the app (PRs welcome):
+
+- Cache the api data
+- Load the api data on start up
+- Search across all days, not just the currently selected one
+- Use the async/await api
 
 <p align="center">
   <img align="center" src="./ferris.gif"/>
