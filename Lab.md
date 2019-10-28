@@ -10,6 +10,109 @@ We're going to build a command line application to browse the Devoxx Conference 
 
 &nbsp; 
 
+## Section 0 - Starter for 10
+
+Clone the [rust-for-java-developers](https://github.com/andyrbell/rust-for-java-developers) repository, if you haven't already done so.
+
+```bash
+git clone git@github.com:andyrbell/rust-for-java-developers.git
+```
+
+Open the project in your favourite Rust-supporting IDE - we're using the [IntelliJ Rust](https://intellij-rust.github.io/) plugin but [others options](https://github.com/rust-unofficial/awesome-rust#ides) are available.
+
+  👀 Take a quick look at the project layout. Here's an overview:
+
+```bash
+├── Cargo.toml                        # (1)
+├── devoxx-data
+│   ├── friday.json
+│   ├── monday.json
+│   ├── talks.txt
+│   ├── thursday.json
+│   ├── tuesday.json
+│   └── wednesday.json
+└── src
+    ├── devoxx
+    │   ├── model.rs                  # (2)
+    │   └── mod.rs                    # (3)
+    ├── main.rs
+    └── ui
+        ├── app.rs                    # (4)
+        ├── mod.rs
+        ├── screen.rs                 # (5)
+        └── util
+            ├── event.rs
+            └── mod.rs
+```
+  👀 The numbered files are the main ones we'll be working with. Don't worry too much about the others.  
+  👀 The `Cargo.toml` file defines the metadata for our package, including its dependencies.  
+  👀 The `devoxx-data` directory has some json and text files containing schedule data.  
+  👀 `src/main.rs` is the root of our crate and therefore the entry point for the app. It pulls in the `devoxx` and `ui` modules, defined in `src/devoxx/mod.rs` and `src/ui/mod.rs`, respectively, which themselves pull other modules to form the following module tree:  
+
+```bash
+crate
+ ├── devoxx                   # the service to provide schedule data
+ │   └── model                # the domain model for the Devoxx service
+ └── ui
+     ├── app                  # the state and logic for the app
+     ├── screen               # the screen rendering logic
+     └── util
+         └── event            # processes keyboard events
+```
+  👀 The run loop can be found in `src/ui/screen.rs`, which renders the UI, handles any keyboard events, updates the app state in `src/ui/app.rs` if necessary then repeats.  
+
+## Section 1 - Reading file data
+
+🦀 Implement a function in the `devoxx` module (`src/devoxx/mod.rs`) to read in data from `./devoxx-data/talks.txt` 
+
+ - Find the `read_talks()` function with signature `pub fn read_talks() -> Result<Vec<String>, failure::Error>` and get coding.
+ - [`fs::read_to_string`](https://doc.rust-lang.org/std/fs/fn.read_to_string.html) will help!
+ - Split the String into lines using `.lines()`
+ - This will give string slices so you'll need to map to a `String`
+ - `collect` to a `Vec`
+
+The `test_read_talks()` test function will help prove you're winning. You can run it from your IDE or from the command-line as follows:
+ 
+```bash
+cargo test devoxx::tests::test_read_talks
+```
+
+## Section 2 - Structured data
+
+🦀 Convert each line read in from `talks.txt` into a `Talk` struct
+
+ 👀 Look at the `Talk` struct in `src/devoxx/model.rs`. Note the implementation of the `Default` trait. That could come in handy with the [Struct Update Syntax](https://doc.rust-lang.org/book/ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax).  
+
+- Find the `get_talks()` function in the devoxx module and implement it as follows:
+
+```rust
+pub fn get_talks() -> Result<Vec<Talk>, failure::Error> {
+    Ok(read_talks()?.iter().map(to_talk).collect())
+}
+```
+
+- Now implement the `to_talk` function 
+  - Think about the signature, what should it be? 
+
+  <details>
+  <summary>Answer</summary>
+  
+  ```rust
+    fn to_talk(s :&String) -> Talk {
+    	unimplemented!();
+    }
+
+  ```
+</details>
+
+  - The data only has a `talk_title` and `from_date` so populate those fields and `Default` the rest somehow.
+  - The DateTime struct adheres to the `FromStr` trait, this method is key [DateTime::from_str(...)](https://docs.rs/chrono/0.4.9/chrono/struct.DateTime.html#impl-FromStr). You will need to import the trait with `use std::str::FromStr;` to make use of it.
+
+The `test_structured_data()` test will help prove you're on the right track. Remove the `#[ignore]` attribute from the test before running it.
+
+```bash
+cargo test devoxx::tests::test_structured_data
+```
 
 ## Beef up your crates 
 
@@ -22,89 +125,11 @@ We're going to build a command line application to browse the Devoxx Conference 
 serde = { version = "1.0.94", features = ["derive"] }
 serde_json = "1.0.40"
 serde_derive = "1.0.94"
-failure = "0.1"
-chrono = { version = "0.4", features = ["serde"] }
-chrono-tz = { version = "0.5.1", features = ["serde"] }
 ```
-The *serde* crates are for **ser**ialization/**de**serialization, the *failure* crate helps us with error handling and the *chrono* crate is the date time library. If you're curious there's more information [here](https://serde.rs/), [here](https://rust-lang-nursery.github.io/failure/), and [here](https://github.com/chronotope/chrono)
 
-## Reading file data
-
-🦀 Write a function in the `devoxx` module (`src/devoxx/mod.rs`) to read in data from `./devoxx-data/talks.txt` 
-
- - Create the `src/devoxx/mod.rs` file, then add the line `mod devoxx;` to the top of `src/main.rs` to include the new file in the module tree
- - Use the function signature `pub fn read_talks() -> Result<Vec<String>, failure::Error>`
- - [`fs::read_to_string`](https://doc.rust-lang.org/std/fs/fn.read_to_string.html) will help!
- - Split the String into lines using `.lines()`
- - This will give string slices so you'll need to map to a `String`
- - `collect` to a `Vec`
-
-The following test module will help prove you're winning
+The *serde* crates are for **ser**ialization/**de**serialization, which we will need for the next section. 
  
-```rust
-#[cfg(test)]
-mod tests {
-    use super::*;
-    
-    #[test]
-    fn test_read_talks() {
-        let items = read_talks();
-        assert_eq!(items.is_ok(), true, "{:?}", items.err());
-        if let Ok(talks) = items {
-            assert_eq!(talks.len(), 12);
-            assert_eq!(&talks.get(0).unwrap()[..12], "Monty Python");
-
-        }
-    }
-}
-```
-
-## Structured data
-
-🦀 Convert each line read in from `talks.txt` into a `ScheduleItem` struct
-
-- Create a new submodule `model.rs` under the devoxx module (include it with `pub mod model;` in `mod.rs`). In here we'll put our domain model.
-- Create a `ScheduleItem` struct with two fields
-  - `talk_title`, an owned `String`
-  - `from_date`, a DateTime<Utc> from the `chrono` crate
-
-- Define the function in the devoxx module:
-
-```
-pub fn get_schedule_items() -> Result<Vec<ScheduleItem>, failure::Error> {
-    Ok(read_talks()?.iter().map(to_schedule).collect())
-}
-```
-
-- Implement the `to_schedule` function 
-  - Think about the signature, what should it be? 
-
-  <details>
-  <summary>Answer</summary>
-  
-  ```rust
-    fn to_schedule(s :&String) -> ScheduleItem {
-    	!unimplemented!();
-    }
-
-  ```
-</details>
-
-  - The DateTime struct adheres to the `FromStr` trait, this method is key [DateTime::from_str(...)](https://docs.rs/chrono/0.4.9/chrono/struct.DateTime.html#impl-FromStr). You will need to import the trait with `use std::str::FromStr;` to make use of it.
-
-This test will help prove you're on the right track
-
-```rust 
-    #[test]
-    fn test_structured_data() {
-        let items = get_schedule_items();
-        assert_eq!(items.is_ok(), true, "{:?}", items.err());
-        if let Ok(items) = items {
-            assert_eq!(items.len(), 12);
-            assert_eq!(items.get(0).unwrap().talk_title, "Monty Python meets the Cloud of Doom");
-        }
-    }
-``` 
+As for some of the existing dependencies, the *failure* crate helps us with error handling and the *chrono* crate is the date time library. If you're curious there's more information [here](https://serde.rs/), [here](https://rust-lang-nursery.github.io/failure/), and [here](https://github.com/chronotope/chrono).
 
 ## JSON
 
