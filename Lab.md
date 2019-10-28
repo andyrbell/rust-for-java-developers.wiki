@@ -66,7 +66,7 @@ crate
 
  - Find the `read_talks()` function with signature `pub fn read_talks() -> Result<Vec<String>, failure::Error>` and get coding.
  - [`fs::read_to_string`](https://doc.rust-lang.org/std/fs/fn.read_to_string.html) will help!
- - Split the String into lines using `.lines()`
+ - Split the String into lines using [`.lines()`](https://doc.rust-lang.org/std/string/struct.String.html#method.lines)
  - This will give string slices so you'll need to map to a `String`
  - `collect` to a `Vec`
 
