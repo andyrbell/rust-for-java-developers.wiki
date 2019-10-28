@@ -131,56 +131,36 @@ The *serde* crates are for **ser**ialization/**de**serialization, which we will 
  
 As for some of the existing dependencies, the *failure* crate helps us with error handling and the *chrono* crate is the date time library. If you're curious there's more information [here](https://serde.rs/), [here](https://rust-lang-nursery.github.io/failure/), and [here](https://github.com/chronotope/chrono).
 
-## JSON
+## Section 4 - JSON
 
 🦀 Read in talk data from a file in JSON format  
 
-- Make a git commit
+👀 Take a look in `./devoxx/monday.json`. It contains information about a number of conference talks, their times and some metadata. 
 
-👀 Take a look in `./devoxx/monday.json`. It contains information about a number of  conference talks, their times and some metadata. 
+We are going to write a function which accepts a `day: &str` of "monday", tuesday" etc and builds a `Vec` of `Talk` from the JSON input. 
 
-We are going to write a function which accepts a `day: &str` of "monday", tuesday" etc and build a `Vec` of `ScheduleItem` modelling just our two fields : `talk_title` & `from_date` (for now). 
+As you can see the by the first entry, the *talkTitle* can be null, which is why `talk_title` in the `Talk` struct is an `Option` of `String` to handle that case. The same applies to various other fields in there. The json properties are also in camelCase which we can't mirror in our code because the Rust compiler will complain.
 
-As you can see the by the first entry, the *talkTitle* can be null. So we will need to handle this. The json properties are also in camelCase which we can't mirror in our code because the Rust compiler will complain.
-
-- The first step is to add the following attributes (annotations) to your struct:
+- The first step is to add the following attributes (annotations) to your `Talk` struct, as well as the `Speaker` and `Tag` structs:
 
 ```rust
 use serde_derive::Deserialize;
 
 #[derive(Deserialize, Debug)]
 #[serde(rename_all = "camelCase")]
-pub struct ScheduleItem {
+pub struct ... {
 ```
-- Make the talk_title optional changing to the type to wrap with `Option`. This will break your previous efforts, you can choose to adopt your code to use `Option` or comment it out for now.  
-- Create `get_talks_by_day` function to take a day of the week and return a `Vec<ScheduleItem>` using the signature `pub fn get_talks_by_day(day: &str) -> Result<Vec<ScheduleItem>, failure::Error>`
+- Find the `get_talks_by_day_file` function
+- Rename the input parameter from `_day` to `day`, as the underscore is just to prevent the compiler complaining about unused variables
 - Read the file contents to a String as you did in the `read_talks()` function
-- Use the serde::from_str(...) to transform the file contents into a `Vec<ScheduleItem>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
+- Use the serde::from_str(...) to transform the file contents into a `Vec<Talk>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
 
 
-The following test and helper function will help prove the new function is correct 
+The `test_get_talks()` test help prove the function is correct 
 
-```rust
-    #[test]
-    fn test_get_talks() {
-        verify_get_talks(get_talks_by_day("monday"));
-    }
-
-    fn verify_get_talks(result: Result<Vec<ScheduleItem>, failure::Error>) {
-        assert_eq!(result.is_ok(), true, "{:?}", result.err());
-        let mut found_rust_lab = false;
-        let expected_title = Some(String::from("Rust for Java Developers"));
-        if let Ok(talks) = result {
-            for talk in &talks {
-                match talk {
-                    ScheduleItem { talk_title: title, .. } if title == &expected_title => found_rust_lab = true,
-                    _ => ()
-                };
-            }
-        }
-        assert_eq!(found_rust_lab, true);
-    }
-``` 
+```bash
+cargo test devoxx::tests::test_get_talks
+```
 
 ## HTTP
 
