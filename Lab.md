@@ -172,9 +172,9 @@ The endpoint we're interested in is:
 [https://dvbe19.cfp.dev/api/public/schedules/{day}](https://dvbe19.cfp.dev/api/public/schedules/monday)
 
 - Add `reqwest` version *0.9.18* to the `[dependencies]` section in `Cargo.toml` 
-- Rename the input parameter from `_day` to `day`, as the underscore is just to prevent the compiler complaining about unused variables 
 - Find the function `get_talks_by_day_api` with signature `pub fn get_talks_by_day_api(day: &str) -> Result<Vec<Talk>, failure::Error> {
 `  
+- Rename the input parameter from `_day` to `day`, as the underscore is just to prevent the compiler complaining about unused variables 
 - Construct the full url from the function input, making use of the `DEVOXX_HOST` const already defined in the module.
 - Use the reqwest crate to fetch the info and marshal to a Vec<Talk>.
 
