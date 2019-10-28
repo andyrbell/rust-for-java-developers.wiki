@@ -230,54 +230,18 @@ There are plenty of TODOs:
 - Try running the app again with `cargo run`
 - There will be some blank lines in the list. Not everything has a title. Let's fix that in the next section.
 
-## More data
+## A talk with no name
 
-There is plenty more fields in the json data that we are currently ignoring. Let's model some more of them in `ScheduleItem`.
+Some 'talks' in the API are placeholders for things like lunch and breaks. They don't have `talk_title`s; they're better described by `session_type_name`. We can create a method that abstracts this wrinkle. 
 
-- Update the `ScheduleItem` struct fields as follows and also define the new structs `Tag` and `Speaker`:
-
-```rust
-#[derive(Deserialize, Debug)]
-#[serde(rename_all = "camelCase")]
-pub struct ScheduleItem {
-    pub talk_title: Option<String>,
-    pub talk_description: Option<String>,
-    pub tags: Option<Vec<Tag>>,
-    pub room_name: String,
-    pub from_date: DateTime<Utc>,
-    pub to_date: DateTime<Utc>,
-    pub session_type_name: Option<String>,
-    pub speakers: Option<Vec<Speaker>>,
-    pub timezone: String
-}
-
-#[derive(Deserialize, Debug)]
-#[serde(rename_all = "camelCase")]
-pub struct Speaker {
-    pub id: u32,
-    pub first_name: String,
-    pub last_name: String,
-    pub company: Option<String>
-}
-
-#[derive(Deserialize, Debug)]
-pub struct Tag {
-    pub name: String
-}
-```
-
-- The new fields will break your `to_schedule` function in `src/devoxx/mod.rs`. 
-- Comment out or remove `to_schedule`, `get_schedule_items` and `test_structured_data` - they're no longer needed
-
-Some 'talks' in the API are placeholders for things like lunch and breaks. They dont have `talk_title`s, they're better described by `session_type_name`. We can create a method that abstracts this wrinkle. 
-
-- Create an `impl` function for `ScheduleItem` called `get_title` with the signature `pub fn get_title(&self) -> &str`, which returns either `talk_title` if present or `session_type_name` that is there, and if neither are present just returns a blank string slice, "".
-- In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
+- Find the `impl` function for `Talk` called `get_title` with the signature `pub fn get_title(&self) -> &str`.
+- Implement to return either `talk_title`, `session_type_name` or, if neither are present, a blank string slice, "".
 - 🔎 There are few ways to do this 
   - Nested `match` operators
   - `if let` syntax
   - `match` that destructures the struct
-- `cargo run` the app. The blank lines in the list should be gone
+- In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
+- `cargo run` the app. The blank lines in the list should be gone.
 
 ## Populating the details
 
