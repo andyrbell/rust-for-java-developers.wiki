@@ -246,8 +246,9 @@ Some 'talks' in the API are placeholders for things like lunch and breaks. They 
 ## Populating the details
 
 - Find the TODO in the `draw_detail` function in `screen.rs`
-- Get the currently selected (in the Schedule list) talk using `app.get_selected()`, which returns an `Option` so you'll need to `match` on it or otherwise unwrap it.
-- Try writing some details of the talk to the existing `text` Vector. The title, room and from and to dates seems like the minimum required to be useful.
+- There is a `match` on the `Option` returned by `app.get_selected()` (the currently selected talk in the list) but it is incomplete.
+- Finish the `match` and return some details of the talk, if present, in a `Vec<Text>`.
+- The title, room and from and to dates seems like the minimum required to be useful.
 
 <details>
   <summary>Hint</summary>
