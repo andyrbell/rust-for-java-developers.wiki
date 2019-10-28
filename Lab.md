@@ -105,7 +105,7 @@ pub fn get_talks() -> Result<Vec<Talk>, failure::Error> {
 </details>
 
   - The data only has a `talk_title` and `from_date` so populate those fields and `Default` the rest somehow.
-  - The DateTime struct adheres to the `FromStr` trait, this method is key [DateTime::from_str(...)](https://docs.rs/chrono/0.4.9/chrono/struct.DateTime.html#impl-FromStr). You will need to import the trait with `use std::str::FromStr;` to make use of it.
+  - The DateTime struct adheres to the `FromStr` trait, this method is key [DateTime::from_str(...)](https://docs.rs/chrono/0.4.9/chrono/struct.DateTime.html#impl-FromStr). You will need to import the trait with `use std::str::FromStr;` to make use of the [parse](https://doc.rust-lang.org/std/primitive.str.html#method.parse) method.
 
 The `test_structured_data()` test will help prove you're on the right track. Remove the `#[ignore]` attribute from the test before running it.
 
