@@ -354,9 +354,19 @@ pub fn speaker_names(&self) -> String {
 - Run `cargo run` and try switching between tabs using the left / right arrows key or tab. It should be a bit slower now we are calling the real API.
 - Now try running `cargo run -- --offline` to see the difference.
 
-### Build for release
+### 6.10 - Build for release
 
-### Run the release binary
+🦀 Create a release build of the devoxx-schedule app
+
+- `cargo build --release`
+
+👀 You should now have a release binary in `./target/release/devoxx-schedule`
+
+### 6.11 - Run the release binary
+
+🦀 Run the release build!
+
+- `./target/release/devoxx-schedule`
 
 ## Section 7 - Wrap-up
 
