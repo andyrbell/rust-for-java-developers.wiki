@@ -114,7 +114,7 @@ The `test_structured_data()` test will help prove you're on the right track. Rem
 cargo test devoxx::tests::test_structured_data
 ```
 
-## Beef up your crates 
+## Section 3 - Beef up your crates 
 
 <img style="float: right;" align="right" width="150" src="./crate.png"/>
 
