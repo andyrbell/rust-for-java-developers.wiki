@@ -1,6 +1,6 @@
 # Part 2
 
-<img align="left" width="300" src="./rust-logo-rm.png"/>
+<img align="left" width="300" src="./rust-logo-rm.png" alt="Rust logo"/>
 
 &nbsp; 
 
@@ -211,7 +211,7 @@ tui = "0.6.2"
 
 You should have something that looks like this 
 
-<img src="./skeleton.png"/>
+<img src="./skeleton.png" alt="Screenshot of the initial skeleton version of the command-line application"/>
 
 (<kbd>Ctrl</kbd><kbd>C</kbd> to quit)
 
@@ -230,6 +230,8 @@ There are plenty of TODOs:
 - Try running the app again with `cargo run`
 - There will be some blank lines in the list. Not everything has a title. Let's fix that in the next section.
 
+<img src="./devoxx_schedule_list.png" alt="Screenshot of the command-line application now loading the list of talk titles, including some blank lines"/>
+
 ### 6.3 - A talk with no name
 
 Some 'talks' in the API are placeholders for things like lunch and breaks. They don't have `talk_title`s; they're better described by `session_type_name`. We can create a method that abstracts this wrinkle. 
@@ -242,6 +244,8 @@ Some 'talks' in the API are placeholders for things like lunch and breaks. They 
   - `match` that destructures the struct
 - In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
 - `cargo run` the app. The blank lines in the list should be gone.
+
+<img src="./devoxx_schedule_get_title.png" alt="Screenshot of the command-line application now loading the full list of titles"/>
 
 ### 6.4 - Populating the details
 
@@ -264,6 +268,8 @@ Text::raw(format!("To   : {}\n", talk.to_date))
 
 - `cargo run` the app again. We should now be able to navigate the list and display the details of the talks
 
+<img src="./devoxx_schedule_talk_details.png" alt="Screenshot of the command-line application now displaying some information about the selected talk in the details panel"/>
+
 ### 6.5 - Temporal anomaly
 
 You may have noticed that the from and to dates are in UTC. It would be better if times were local to Antwerp.
@@ -272,6 +278,8 @@ You may have noticed that the from and to dates are in UTC. It would be better i
 - The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `Talk` then apply that `Tz` to the `from_date` and `to_date`, respectively.
 - Convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
 - Update `draw_detail` to use these new date functions
+
+<img src="./devoxx_schedule_timezones.png" alt="Screenshot of the command-line application now displaying dates in the details panel in a human-friendly format with the correct timezone"/>
 
 ### 6.6 - More details please
 
@@ -297,6 +305,8 @@ pub fn speaker_names(&self) -> String {
 
 - Find the `get_description` function in `Impl Talk` to get the description if present, otherwise a blank &str slice, "".
 - Update `draw_detail` to add the description and speakers to the details panel
+
+<img src="./devoxx_schedule_speaker_description.png" alt="Screenshot of the command-line application now displaying the speakers and talk description in the details panel"/>
 
 ### 6.7 - Fix the tabs
 
