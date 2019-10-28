@@ -193,7 +193,7 @@ The `test_get_talks_api()` test will help prove the function is correct. Remove 
 cargo test devoxx::tests::test_get_talks_api
 ```
 
-# tui-rs
+# Section 6 - tui-rs
 
 [tui-rs](https://github.com/fdehau/tui-rs) is like a component library for command line applications. It needs to use a backend library to handle the actual input and output to the terminal. For this we will use the [termion](https://github.com/redox-os/termion) backend. We won't need to go into too much detail about termion or the difference from tui-rs for this lab but you may wish to have a read through this [termion tutorial](https://ticki.github.io/blog/making-terminal-applications-in-rust-with-termion/) later. For now, it's enough to know that tui-rs is to termion perhaps loosely as JSF is to Servlets.
 
@@ -205,7 +205,7 @@ termion = "1.5.3"
 tui = "0.6.2"
 ```
 
-## Skeleton App
+## 6.1 - Skeleton App
 
 - From the command-line in the project directory, try `cargo run`
 
@@ -221,7 +221,7 @@ There are plenty of TODOs:
   👀 The Schedule panel will show a list of talks for that day that can be navigated using the Up and Down arrows but it is sadly empty at the moment.  
   👀 The Details panel will show information about the selected talk from the Schedule panel but it's not there yet.  
 
-## Loading the schedule
+## 6.2 - Loading the schedule
 
 - Find the TODO in `App::new()` in `app.rs`
 - Use the `get_talks_by_weekday()` in the devoxx module to populate the list
@@ -230,7 +230,7 @@ There are plenty of TODOs:
 - Try running the app again with `cargo run`
 - There will be some blank lines in the list. Not everything has a title. Let's fix that in the next section.
 
-## A talk with no name
+## 6.3 - A talk with no name
 
 Some 'talks' in the API are placeholders for things like lunch and breaks. They don't have `talk_title`s; they're better described by `session_type_name`. We can create a method that abstracts this wrinkle. 
 
@@ -243,7 +243,7 @@ Some 'talks' in the API are placeholders for things like lunch and breaks. They 
 - In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
 - `cargo run` the app. The blank lines in the list should be gone.
 
-## Populating the details
+## 6.4 - Populating the details
 
 - Find the TODO in the `draw_detail` function in `screen.rs`
 - There is a `match` on the `Option` returned by `app.get_selected()` (the currently selected talk in the list) but it is incomplete.
@@ -264,38 +264,38 @@ Text::raw(format!("To   : {}\n", talk.to_date))
 
 - `cargo run` the app again. We should now be able to navigate the list and display the details of the talks
 
-## Temporal anomaly
+## 6.5 - Temporal anomaly
 
 You may have noticed that the from and to dates are in UTC. It would be better if times were local to Antwerp.
 
-- Add two more `impl` functions to `ScheduleItem`: `local_from_date` and `local_to_date`
-- The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `ScheduleItem` then apply that `Tz` to the `from_date` and `to_date`, respectively.
+- Find the `local_from_date` and `local_to_date` functions in `impl Talk`
+- The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `Talk` then apply that `Tz` to the `from_date` and `to_date`, respectively.
 - Convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
 - Update `draw_detail` to use these new date functions
 
-## More details please
+## 6.6 - More details please
 
 It would be useful to see a description of the talk and maybe the speakers too. The description is an `Option<String>` which is something we've dealt with before. The speakers are a bit trickier as it's an `Option<Vec<Speaker>>`.
 
-- Add a `speaker_names` `impl` function to `ScheduleItem` with the signature `pub fn speaker_names(&self) -> String`
-- Get the full name of each speaker for the talk by `format!`ing the first and last name with a space in between, then joining the full names, comma-delimited where there are multiple speakers for a talk
+- Find the `speaker_names` function in `impl Talk`, with the signature `pub fn speaker_names(&self) -> String`
+- Implement to get the full name of each speaker for the talk by `format!`ing the first and last name with a space in between, then joining the full names, comma-delimited where there are multiple speakers for a talk
 
 <details>
   <summary>Cheat</summary>
 
 ```rust
 pub fn speaker_names(&self) -> String {
-    self.speakers
-        .unwrap_or_default()
-        .iter()
-        .map(|s| format!("{} {}",s.first_name, s.last_name))
-        .collect::<Vec<String>>()
-        .join(", ")
+    self.speakers.as_ref()
+        .map(|speakers| speakers.iter()
+            .map(|speaker| format!("{} {}", speaker.first_name, speaker.last_name))
+            .collect::<Vec<String>>()
+            .join(", "))
+        .unwrap_or(String::new())
 }
 ```
 </details>
 
-- Add another `impl` function to `ScheduleItem` to get the description if present, otherwise a blank &str slice, "".
+- Find the `get_description` function in `Impl Talk` to get the description if present, otherwise a blank &str slice, "".
 - Update `draw_detail` to add the description and speakers to the details panel
 
 ## Fix the tabs
