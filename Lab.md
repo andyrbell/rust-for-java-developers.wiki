@@ -156,27 +156,28 @@ pub struct ... {
 - Use the serde::from_str(...) to transform the file contents into a `Vec<Talk>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
 
 
-The `test_get_talks()` test help prove the function is correct 
+The `test_get_talks()` test will help prove the function is correct. Remove the `#[ignore]` attribute from the test before running it.
 
 ```bash
 cargo test devoxx::tests::test_get_talks
 ```
 
-## HTTP
+## Section 5 - HTTP
 
-🦀 Use the Devoxx Conference API to populate `SchedulItem`s by day 
+🦀 Use the Devoxx Conference API to populate `Talk`s by day 
 
-Instead of reading the information about items in the schedule we can consume them from [public devoxx API](https://dvbe19.cfp.dev/api/public/schedules/monday). To do this we'll use the [reqwest](https://docs.rs/reqwest/0.9.18/reqwest/) crate.
+Instead of reading the schedule data from file we can consume it from the [public Devoxx API](https://dvbe19.cfp.dev/api/public/schedules/). To do this we'll use the [reqwest](https://docs.rs/reqwest/0.9.18/reqwest/) crate.
 
 The endpoint we're interested in is:
 
 [https://dvbe19.cfp.dev/api/public/schedules/{day}](https://dvbe19.cfp.dev/api/public/schedules/monday)
 
-- Add `reqwest` version *0.9.18* to the `[dependencies]` section in `cargo.toml`  
-- Create a new public function with signature `pub fn get_talks_by_day_api(day: &str) -> Result<Vec<ScheduleItem>, failure::Error> {
+- Add `reqwest` version *0.9.18* to the `[dependencies]` section in `Cargo.toml` 
+- Rename the input parameter from `_day` to `day`, as the underscore is just to prevent the compiler complaining about unused variables 
+- Find the function `get_talks_by_day_api` with signature `pub fn get_talks_by_day_api(day: &str) -> Result<Vec<Talk>, failure::Error> {
 `  
-- Construct the full url from the function input
-- Use the reqwest crate to fetch the info and marshal to a Vec<ScheduleItem>.
+- Construct the full url from the function input, making use of the `DEVOXX_HOST` const already defined in the module.
+- Use the reqwest crate to fetch the info and marshal to a Vec<Talk>.
 
 <details>
   <summary>Hint</summary>
@@ -186,14 +187,12 @@ reqwest::get(&request_url)?.json()?
 ```
 </details>
 
-The following test re-uses the helper function from the previous section
+The `test_get_talks_api()` test will help prove the function is correct. Remove the `#[ignore]` attribute from the test before running it.
 
-```rust
-    #[test]
-    fn test_get_talks_api() {
-        verify_get_talks(get_talks_by_day_api("monday"));
-    }
+```bash
+cargo test devoxx::tests::test_get_talks_api
 ```
+
 
 
 
