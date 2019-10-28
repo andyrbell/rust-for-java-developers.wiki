@@ -12,8 +12,7 @@ We're going to build a command line application to browse the Devoxx Conference 
 
 ## Section 0 - Starter for 10
 
-Clone the [rust-for-java-developers](https://github.com/andyrbell/rust-for-java-developers) repository, if you haven't already done so.
-
+Clone the [rust-for-java-developers](https://github.com/andyrbell/rust-for-java-developers) repository.
 ```bash
 git clone git@github.com:andyrbell/rust-for-java-developers.git
 ```
