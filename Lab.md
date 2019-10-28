@@ -152,7 +152,7 @@ pub struct ... {
 - Find the `get_talks_by_day_file` function
 - Rename the input parameter from `_day` to `day`, as the underscore is just to prevent the compiler complaining about unused variables
 - Read the file contents of the corresponding <day>.json file to a String as you did in the `read_talks()` function
-- Use the serde::from_str(...) to transform the file contents into a `Vec<Talk>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
+- Use the [`serde::from_str(...)`](https://docs.rs/serde_json/1.0.40/serde_json/fn.from_str.html) to transform the file contents into a `Vec<Talk>`. This method will return a result of with an error type of serde_json::error. We need to map this to `failure::Error` with `.map_err(failure::Error::from)`
 
 
 The `test_get_talks()` test will help prove the function is correct. Remove the `#[ignore]` attribute from the test before running it.
