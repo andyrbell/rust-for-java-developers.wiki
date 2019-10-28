@@ -298,12 +298,10 @@ pub fn speaker_names(&self) -> String {
 - Find the `get_description` function in `Impl Talk` to get the description if present, otherwise a blank &str slice, "".
 - Update `draw_detail` to add the description and speakers to the details panel
 
-## Fix the tabs
+## 6.7 - Fix the tabs
 
 - Find the TODO in the `set_current_day` function of `app.rs`
-- At this point, we have a `Weekday` enum and we need to call our `get_talks_by_day` function with a `&str` of the day name
-- Create a function in `src/devoxx/mod.rs` called get_talks_by_weekday with the signature `pub fn get_talks_by_weekday(day: &Weekday, offline: bool) -> Result<Vec<ScheduleItem>, failure::Error>`
-- This function should `match` the `Weekday` to the appropriate day name, `Weekday::Mon => "monday"` etc, and then call `get_talks_by_day`
+- At this point, we have a `Weekday` enum and we need to call the `get_talks_by_weekday` function as we did in `App::new()`
 - Spin up the app with `cargo run`, and you should now be able to use Tab or the Left and Right arrow keys to navigate the days of the schedule
 
 ## Search those talks
