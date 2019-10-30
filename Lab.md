@@ -330,7 +330,7 @@ pub fn speaker_names(&self) -> String {
 - Update the default Text output message in `draw_detail`, otherwise we will still display "TODO: Talk details" when there are no search results
 - `cargo run` again, press "/" to enter search mode then search for your favourite topics: Docker, k8s, Quarkus....Rust...?
 
-### 6.8 - Offline or not
+### 6.8 - Lets take this offline
 
 🦀 Use the command-line argument `--offline` to switch between the local file-based data and the remote api
   
