@@ -243,9 +243,9 @@ There are plenty of TODOs:
 
 - Find the `impl` function for `Talk` called `get_title` with the signature `pub fn get_title(&self) -> &str`.
 - Implement to return either `talk_title`, `session_type_name` or, if neither are present, a blank string slice, "".
-- 🔎 There are few ways to do this 
-  - Nested `match` operators
+- 🔎 There are few interesting ways to do this 
   - `if let` syntax
+  - Nested `match` operators
   - `match` that destructures the struct
 - In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
 - `cargo run` the app. The blank lines in the list should be gone.
