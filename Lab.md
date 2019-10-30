@@ -277,18 +277,14 @@ Text::raw(format!("To   : {}\n", talk.to_date))
 
 <img src="./devoxx_schedule_talk_details.png" alt="Screenshot of the command-line application now displaying some information about the selected talk in the details panel"/>
 
-### 6.5 - Temporal anomaly
+### 6.5 - Fix the tabs
 
-👀 You may have noticed that the from and to dates are in UTC. It would be better if times were local to Antwerp.
+🦀 Load the talks for the selected day when navigating between tabs
 
-🦀 Display the dates in a more Human-friendly format with the correct timezone
+- Find the TODO in the `set_current_day` function of `app.rs`
+- At this point, we have a `Weekday` enum and we need to call the `get_talks_by_weekday` function as we did in `App::new()`
+- Spin up the app with `cargo run`, and you should now be able to use Tab or the Left and Right arrow keys to navigate the days of the schedule
 
-- Find the `local_from_date` and `local_to_date` functions in `impl Talk`
-- The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `Talk` then apply that `Tz` to the `from_date` and `to_date`, respectively.
-- Convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
-- Update `draw_detail` to use these new date functions
-
-<img src="./devoxx_schedule_timezones.png" alt="Screenshot of the command-line application now displaying dates in the details panel in a human-friendly format with the correct timezone"/>
 
 ### 6.6 - More details please
 
@@ -319,15 +315,8 @@ pub fn speaker_names(&self) -> String {
 
 <img src="./devoxx_schedule_speaker_description.png" alt="Screenshot of the command-line application now displaying the speakers and talk description in the details panel"/>
 
-### 6.7 - Fix the tabs
 
-🦀 Load the talks for the selected day when navigating between tabs
-
-- Find the TODO in the `set_current_day` function of `app.rs`
-- At this point, we have a `Weekday` enum and we need to call the `get_talks_by_weekday` function as we did in `App::new()`
-- Spin up the app with `cargo run`, and you should now be able to use Tab or the Left and Right arrow keys to navigate the days of the schedule
-
-### 6.8 - Search those talks
+### 6.7 - Search those talks
 
 👀 It would be nice to be able to search the talks for something of interest.
 
@@ -341,7 +330,7 @@ pub fn speaker_names(&self) -> String {
 - Update the default Text output message in `draw_detail`, otherwise we will still display "TODO: Talk details" when there are no search results
 - `cargo run` again, press "/" to enter search mode then search for your favourite topics: Docker, k8s, Quarkus....Rust...?
 
-### 6.9 - Offline or not
+### 6.8 - Offline or not
 
 🦀 Use the command-line argument `--offline` to switch between the local file-based data and the remote api
   
@@ -353,6 +342,19 @@ pub fn speaker_names(&self) -> String {
 - Update the `get_talks_by_weekday` function to make use of the offline flag, and call `get_talks_by_day_file` if true, otherwise `get_talks_by_day_api`
 - Run `cargo run` and try switching between tabs using the left / right arrows key or tab. It should be a bit slower now we are calling the real API.
 - Now try running `cargo run -- --offline` to see the difference.
+
+### 6.9 - Temporal anomaly
+
+👀 You may have noticed that the from and to dates are in UTC. It would be better if times were local to Antwerp.
+
+🦀 Display the dates in a more Human-friendly format with the correct timezone
+
+- Find the `local_from_date` and `local_to_date` functions in `impl Talk`
+- The functions should use [chrono_tz::Tz](https://docs.rs/chrono-tz/0.5.1/chrono_tz/) to parse the `timezone` field of `Talk` then apply that `Tz` to the `from_date` and `to_date`, respectively.
+- Convert the resulting date to rfc2822 format using the appropriate DateTime function to make it a little more human-readable
+- Update `draw_detail` to use these new date functions
+
+<img src="./devoxx_schedule_timezones.png" alt="Screenshot of the command-line application now displaying dates in the details panel in a human-friendly format with the correct timezone"/>
 
 ### 6.10 - Build for release
 
