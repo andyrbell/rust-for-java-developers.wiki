@@ -334,9 +334,10 @@ pub fn speaker_names(&self) -> String {
 🦀 Implement a search across the titles of the talk list
 
 - Find the `TODO a filter function for search talk titles` marker in `app.rs`
-- Implement a `filter` function that take a reference to a `Talk` and returns a `bool`
+- Implement a method named `filter` that take a reference to a `Talk` and returns a `bool`
 - Compare the value of `&self.search_text` with the `Talk` talk_title. Return true if the search_text appears in the title, otherwise false
 - If the search_text is empty just return true
+- Use the `filter` method in the `talks` method to refine the list displayed to the user  
 - Update the default Text output message in `draw_detail`, otherwise we will still display "TODO: Talk details" when there are no search results
 - `cargo run` again, press "/" to enter search mode then search for your favourite topics: Docker, k8s, Quarkus....Rust...?
 
