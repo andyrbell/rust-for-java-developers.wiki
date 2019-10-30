@@ -334,12 +334,12 @@ pub fn speaker_names(&self) -> String {
 
 🦀 Use the command-line argument `--offline` to switch between the local file-based data and the remote api
   
-👀 Earlier you saw that we are passing an `offline` flag to `get_talks_by_weekday`.
-👀 Have a look at the Options struct in `main.rs`. The `structopt` crate is used to generate the argument parsing logic from this struct and its attributes.
+👀 Earlier you saw that we are passing an `offline` flag to `get_talks_by_weekday`.  
+👀 Have a look at the Options struct in `main.rs`. The `structopt` crate is used to generate the argument parsing logic from this struct and its attributes.  
 
 - Try running `cargo run -- --help`. `structopt` has generated the help and usage information as well. Nice.
 
-- Update the `get_talks_by_weekday` function to make use of the offline flag, and call `get_talks_by_day_file` if true, otherwise `get_talks_by_day_api`
+- Update the `get_talks_by_weekday` function to make use of the offline flag, and call `get_talks_by_day_file` if true, otherwise `get_talks_by_day_api`  
 - Run `cargo run` and try switching between tabs using the left / right arrows key or tab. It should be a bit slower now we are calling the real API.
 - Now try running `cargo run -- --offline` to see the difference.
 
