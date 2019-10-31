@@ -299,6 +299,11 @@ Text::raw(format!("To   : {}\n", talk.to_date))
 
 - Find the `speaker_names` function in `impl Talk`, with the signature `pub fn speaker_names(&self) -> String`
 - Implement to get the full name of each speaker for the talk by `format!`ing the first and last name with a space in between, then joining the full names, comma-delimited where there are multiple speakers for a talk
+- The `test_speaker_names()` test in `src/devoxx/model.rs` will help prove the function is correct. Remove the `#[ignore]` attribute from the test before running it.
+
+    ```bash
+    cargo test devoxx::model::tests::test_speaker_names
+    ```
 
 <details>
   <summary>Cheat</summary>
