@@ -247,6 +247,11 @@ There are plenty of TODOs:
   - `if let` syntax
   - Nested `match` operators
   - `match` that destructures the struct
+  - The `test_talk_title()` test in `src/devoxx/model.rs` will help prove the function is correct. Remove the `#[ignore]` attribute from the test before running it.
+
+    ```bash
+    cargo test devoxx::model::tests::test_talk_title
+    ```
 - In the `talk_titles` function of `app.rs`, update the `.map()` closure to use the new `get_title` function
 - `cargo run` the app. The blank lines in the list should be gone.
 
