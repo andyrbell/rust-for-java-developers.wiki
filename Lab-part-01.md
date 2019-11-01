@@ -1247,18 +1247,4 @@ Tests can be ignored with the `#[ignore]` attribute.
 
 🔎 Intellij users can use the live templates `tmod`/`tfn`/`ae` with the tab key to create test modules/test functions/`assert_eq!`
 
-# .
-# .
-# .
-# .
-# .
-# .
-# .
-
-# .
-
-# .
-
-  
-
 
