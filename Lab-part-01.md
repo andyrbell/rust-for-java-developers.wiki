@@ -1,17 +1,3 @@
-# Getting started
-
-## Linux / MacOS
-🦀 Install Rust with [Rustup](https://rustup.rs/)
-```bash
-curl https://sh.rustup.rs -sSf | sh
-```
-## Windows
-🦀 Download and run [rustup-init.exe](https://static.rust-lang.org/rustup/dist/i686-pc-windows-gnu/rustup-init.exe)
-
-***
-
-👀 Take a look in `~/.cargo/bin`. `rustc`, `cargo` and `rustup`, should have just been installed there, along with the rest of the Rust toolchain.
-
 # Hello, world!
 
 🦀 Create & run a new Rust application 
