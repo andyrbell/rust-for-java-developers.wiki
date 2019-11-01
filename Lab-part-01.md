@@ -1203,13 +1203,6 @@ pub enum MyError {
 }
 ```
 
-## Failure Crate
-
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@TODO finish
-need exercise for this
-
 # Testing
 
 <table><tr><th>Rust</th><th>Java</th></tr><tr><td>
