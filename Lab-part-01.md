@@ -321,7 +321,7 @@ Let's see this in action
 🦀 Call `make_awesome` in our main function. With our `conference` String
 
 ```rust
-  make_awesome(&mut s);
+  make_awesome(&mut conference);
 ```
 We can't just make conference a mutable reference because it is defined immutable. So we need to update our binding
 
