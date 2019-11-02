@@ -402,7 +402,7 @@ pub fn increase_capacity(&mut self) {
 }
 ```
 
-🔎 Don't forget about you can't mutate data without a `mut` binding
+🔎 Don't forget you can't mutate data without a `mut` binding
 
 If you want the equivalent of a static method in Java you drop the `&self`. However without the `self` you do not have access to the data. In rust this is called an *associated function*.
 
