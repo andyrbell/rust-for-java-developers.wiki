@@ -489,15 +489,15 @@ We can make an instance like
 
 🦀 Create a `tomato_soup` option that includes bread
 
-Just like Java, enums can have methods on them. In this one we have matched on the `&self` to determine if it's of type ‘Salad’. More on the match operator in a moment
+Just like Java, enums can have methods on them. In this one we have matched on the `&self` to determine if it's of type ‘Salad’. We'll cover the match operator in more detail later, here's a sneak preview.
 
 
 ```rust
 impl FoodOption {
-    pub fn is_vegan(&self) -> bool {
-        match *self {
-            FoodOption::Salad => true,
-            _ => false
+    pub fn sandwich_info(&self) {
+        match &self {
+            FoodOption::Sandwich(filling) => println!("{} Sandwich ", filling),
+            _ => println!("Not a sandwich")
         }
     }
 }
@@ -529,6 +529,8 @@ struct User {
     twitter_handle: Option<String>
 }
 ```
+
+🔎 Use the match operator to destructure the optional twitter handle.  
 
 # Closures
 
