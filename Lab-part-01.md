@@ -737,7 +737,7 @@ String literals in your code will be baked into the binary and effectively have 
 👀 `hello_world` is an immutable string slice.   
 👀 There is only one string in example, the bindings are all just views/slices over the same bit of data.
 
-🦀 Slice into the Devoxx address to pick out the post code
+🦀 Slice into the Devoxx address to pick out the post code, "2030"
 
 ```rust
 let devoxx_address = "Kinepolis, Groenendaallaan 394, 2030 Antwerp (Belgium)";
