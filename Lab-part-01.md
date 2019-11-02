@@ -211,7 +211,7 @@ println!("x = {}", x);
 
 Here we know that `x` is a pointer to some data on the heap. Is it safe to copy the pointer? No because it breaks the second rule. There are now two owners of the data and if one mutates the data there is no way for the other to know 😱. So instead rust performs a move, which moves ownership to the new variable `y`. 
 
-Moving the string to y makes the old variable x invalid. It can’t be used again in the program, the compiler will let you know if you accidentally do.
+Moving the string to `y` makes the old variable `x` invalid. It can’t be used again in the program, the compiler will let you know if you accidentally do.
 
 🦀 Try using the moved value `x` by `println!`ing it
 
