@@ -515,7 +515,7 @@ enum Option<T> {
 
 👀 It's Option and not Optional!
 
-[Option](https://doc.rust-lang.org/std/option/enum.Option.html) is so widely used and ubiquitous that it there is no need to import in order to use it. We can see from this that rust has generics. Obviously as Java people that’s a comfortable topic. We’ll cover those in a bit.
+[Option](https://doc.rust-lang.org/std/option/enum.Option.html) is so widely used and ubiquitous that it there is no need to import in order to use it. We can see from this that rust has generics. Obviously as Java people that’s a comfortable topic.
 
 🦀 Define the `User` struct below and create two users, one with a twitter handle and one without.
 🦀 Create a method on `User` called `display` that `println!` the details in the format of either
