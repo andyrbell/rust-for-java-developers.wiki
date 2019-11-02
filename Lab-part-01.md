@@ -3,7 +3,6 @@
 🦀 Create & run a new Rust application 
 
 ```bash
-cd ${WORKING_DIR}
 cargo new rust-lab
 cd rust-lab
 cargo run
