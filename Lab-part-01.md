@@ -579,6 +579,12 @@ fn factors_of(n: u32) -> Vec<u32> {
         .collect()
 }
 ```
+This assertion will help prove it
+
+```rust
+assert_eq!(factors_of(100), vec![1, 2, 4, 5, 10, 20, 25, 50, 100]);
+
+```
 
 The compiler is often able to infer the input and return types of closure from their usage. However, type annotations may be required in some cases to remove ambiguity or improve clarity.
 
