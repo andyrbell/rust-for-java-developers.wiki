@@ -971,7 +971,7 @@ Your function should satisfy
 ```rust
   let google_io = Conference { name: "Google IO".into(), capacity: 5000 };
   let rust_fest = Conference { name: "Rust Fest".into(), capacity: 600 };
-  let fortran_days = Conference::new("Fortran Days".into());
+  let fortran_days = Conference::new(&"Fortran Days".into());
     
   assert_eq!(rate(&devoxx), Awesome);
   assert_eq!(rate(&google_io), Good);
