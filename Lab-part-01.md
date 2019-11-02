@@ -762,7 +762,7 @@ let hello_slice : &str = &hello_world_owned[..5];
 Let's standardise a phone number  
 🦀 Create a string slice named *devoxx_num* of "050 67 57 91"   
 🦀 Drop the leading 0 by slicing into *devoxx_num*.  
-🦀 Create a [String](https://doc.rust-lang.org/std/string/struct.String.html) *phone_num* from the string slice  
+🦀 Create an owned [String](https://doc.rust-lang.org/std/string/struct.String.html) *phone_num* from the string slice  
 🦀 Standardize the phone number inserting the prefix *"+32"*  
 🦀 Bonus points: try and remove the whitespace
 
