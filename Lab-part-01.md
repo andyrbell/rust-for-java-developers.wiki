@@ -181,6 +181,7 @@ let result : &str = if score > 75 { "pass" } else { "fail" };
 T**here is no ternary operator in Rust**, this is the idiomatic way to denote this kind of assignment;
 
 🦀 Write a function that returns the largest of two integers
+🦀 Add some more assertions to test your function
 
 # Ownership
 Ownership is Rust’s flagship feature. This unique feature is the reason it can operate safely without either manually managing the memory or relying on a garbage collector. Ownership is governed by 3 rules, they are deceptively simple and can result in some confusing battles with the compiler at first. Let’s take a look:
