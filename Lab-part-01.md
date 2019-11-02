@@ -740,7 +740,7 @@ String literals in your code will be baked into the binary and effectively have 
 🦀 Slice into the Devoxx address to pick out the post code
 
 ```rust
-let devoxx_address = "Kinepolis, Groenendaallaan 394, 2030 Antwerp (Belgium)"
+let devoxx_address = "Kinepolis, Groenendaallaan 394, 2030 Antwerp (Belgium)";
 ```
 ## String
 
