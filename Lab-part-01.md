@@ -1021,7 +1021,7 @@ Notice there’s no unit tests in the tests folder. In Rust the convention is pl
 🦀 Create a folder `devoxx` under `$PROJECT/src/`    
 🦀 Create a file `mod.rs` under `devoxx`    
 🦀 Write a **public** (`pub`) function `hello` in the file that `println` some arbitrary text  
-🦀 In the main.rs, after the import declarations drop in `use devoxx`  
+🦀 In the main.rs, after the import declarations drop in `mod devoxx`  
 🦀 Call the `hello` function from the `main`:
 
 
