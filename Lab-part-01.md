@@ -8,7 +8,7 @@ cd rust-lab
 cargo run
 ``` 
 
-🦀 Open in your favourite editor 
+🦀 Open the rust-lab directory in your favourite editor 
 
 👀 Take a look in Cargo.toml this is something like Maven/Gradle build. Probably more akin to package.json if you've done any web development.
 
