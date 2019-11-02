@@ -27,7 +27,7 @@ The function in `src/main.rs` is where all the action is.
 
 Lets dive in with the primitive types
 
-🦀 Declare a new integer `let i = 1;` before the `println!` 
+🦀 Declare a new integer `let i = 1;` before the `println!`  
 🦀 Update the `println!` macro to output the variable `i`  
 🦀 On the next line after the declaration of `i`, increment it by 1 `i += 1;`
 
