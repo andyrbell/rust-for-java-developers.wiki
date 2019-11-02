@@ -764,7 +764,7 @@ Let's standardise a phone number
 🦀 Drop the leading 0 by slicing into *devoxx_num*.  
 🦀 Create an owned [String](https://doc.rust-lang.org/std/string/struct.String.html) *phone_num* from the string slice  
 🦀 Standardize the phone number inserting the prefix *"+32"*  
-🦀 Bonus points: try and remove the whitespace
+
 
 
 ## UTF-8
