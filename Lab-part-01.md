@@ -43,7 +43,7 @@ Rust has a variety of integer types. If you're unsure `i32` is a safe bet.
 
 <img src="./primitives.png" width="300">
 
-The `arch` length is notable. Arch depends on what computer you’re running on. It will be 64 bits on a 64 bit machine and 32 bits on a 32 bit machine.
+The `arch` length is notable. Arch depends on what computer you’re running on. It will be 64-bits on a 64-bit machine and 32-bits on a 32-bit machine.
 `usize` is normally used for indexing things like arrays and vectors.
 
 🦀 Declare the following primitives and `println!` each one:
