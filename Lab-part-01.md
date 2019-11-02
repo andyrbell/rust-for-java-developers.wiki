@@ -285,7 +285,7 @@ fn calculate_length(s : &String) -> usize {
 
 Which we invoke with `calculate_length(&x)`. 
 
-🦀 Write a function named `join` to concatenate two `String` references. Call it from your main function with `let conference = join(&x, &String::from("2019));` and `println!` the result.
+🦀 Write a function named `join` to concatenate two `String` references. Call it from your main function with `let conference = join(&x, &String::from("2019"));` and `println!` the result.
 
 🔎 Hints:
 
