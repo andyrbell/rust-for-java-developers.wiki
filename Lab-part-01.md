@@ -333,13 +333,15 @@ Let's recap. In order to mutate our data we had to
  - Call the function with a mutable reference `&mut conference`
  - Ensure the function accepted a mutable reference `s: &mut String`
 
-🦀 Try `println!` one of the earlier read-only borrows of `conference` (`borrow1` etc) after the call to `make_awesome`
+🦀 Try to `println!` `borrow1` after the call to `make_awesome`
 
 👀 The compiler now extends the lifetime of `borrow1` to later in the function, past the call to `make_awesome`. This breaks the borrow-checker rules 💥
 
 <kbd><img src="./mut-error.png" /></kbd>
 
 > Users of an immutable reference don’t expect the values to suddenly change out from under them!
+
+🦀 Remove the invalid `println!`
 
 # Structs
 
