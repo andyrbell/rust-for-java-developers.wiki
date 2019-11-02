@@ -484,7 +484,7 @@ enum FoodOption {
 We can make an instance like 
 
 ```rust
- let crab_sandwich = FoodOption::Sandwich("Crab".to_String());
+ let crab_sandwich = FoodOption::Sandwich("Crab".to_string());
 ```
 
 🦀 Create a `tomato_soup` option that includes bread
