@@ -105,6 +105,14 @@ Your turn:
 🔎 *Hint: don't forget about when to use those semi-colons*
 
 🦀 Write a function to add two signed integers.  
+🦀 Test your add function by adding in the following assertions to the main function  
+
+```rust
+    assert_eq!(4, add(2, 2));
+    assert_eq!(0, add(2, -2));
+    assert_eq!(-4, add(-2, -2));
+```
+
 🦀 Write a function to xor two booleans.  
 🦀 Test your xor function by adding in the following assertions to the main function
 
