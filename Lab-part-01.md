@@ -794,7 +794,7 @@ The way to do the above in rust is to get a char iterator
 let answer = foo.chars().nth(0);
 ```
 
-## Deref Coercion (TODO: remove?)
+## Deref Coercion
 
 ### Dereferencing
 ```rust
