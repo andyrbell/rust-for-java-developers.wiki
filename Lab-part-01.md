@@ -180,7 +180,7 @@ let result : &str = if score > 75 { "pass" } else { "fail" };
 
 T**here is no ternary operator in Rust**, this is the idiomatic way to denote this kind of assignment;
 
-🦀 Write a function that returns the largest of two integers
+🦀 Write a function that returns the largest of two integers  
 🦀 Add some more assertions to test your function
 
 # Ownership
