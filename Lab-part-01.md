@@ -575,7 +575,7 @@ let squared = |x| {
 ```rust 
 fn factors_of(n: u32) -> Vec<u32> {
     (1..=n)
-        .filter(|f| n % f == 0)
+        .filter(???)
         .collect()
 }
 ```
