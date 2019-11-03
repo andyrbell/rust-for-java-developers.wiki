@@ -988,11 +988,11 @@ Your function should satisfy
 let notes = vec!["Do", "Re", "Mi", "Fa", "So", "La", "Ti", "Do"];
 
 for note in &notes {
-    eprintln!("{:#?}", note);
+    println!("{:#?}", note);
 }
 
 let result = notes.iter()
-    .filter(|&n| n.ends_with("a"))
+    .filter(|&note| note.ends_with("a"))
     .map(|&note| format!("{}!", note))
     .collect::<Vec<String>>();
 
