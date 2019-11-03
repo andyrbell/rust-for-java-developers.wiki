@@ -985,7 +985,7 @@ Your function should satisfy
 
 ```rust 
 
-let notes = vec!["Do", "Re", "Mi", "Fa", "So", "La", "Ti"];
+let notes = vec!["Do", "Re", "Mi", "Fa", "So", "La", "Ti", "Do"];
 
 for note in &notes {
     eprintln!("{:#?}", note);
