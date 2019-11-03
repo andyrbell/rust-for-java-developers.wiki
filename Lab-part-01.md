@@ -241,7 +241,7 @@ Now we have two separate pointers pointing to two areas of memory on the heap th
 
 The final rule of borrowing says that if a variable goes out of scope the value will be dropped. These two pointers would both try to free the same memory, which is known as a double free error and can lead to memory corruption and potentially vulnerabilities.
 
-👀 Here's an example from the rust book
+👀 Here's an example from the [Rust Book](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#return-values-and-scope)
 
 ```rust
 fn main() {
