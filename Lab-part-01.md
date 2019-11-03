@@ -1044,10 +1044,6 @@ We can also declare a module at the filename level...
 🔎 Just as you would in Java you will need to sort out imports when moving code  
 🔎 The fields of the Conference struct will need to be made public.
 
-There is yet another  
-The following shows some nested modules defined in a `src/lib.rs`. 
-
- 
 ## Intra File  
 We can define modules inside files 
 
