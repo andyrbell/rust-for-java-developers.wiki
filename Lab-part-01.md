@@ -279,14 +279,6 @@ In order to write Rust programs that don’t keep cloning data and have function
 
 This says “y is borrowing the value of x”. As in real life, if a person owns something, you can borrow it from them. When you’re done, you have to give it back. If you want to hand out read only access you can hand out as many immutable borrows as you like.
 
-Consider the following function   
-
-```rust
-fn calculate_length(s : &String) -> usize {
-    s.len()
-}
-```
-
 Which we invoke with `calculate_length(&x)`. 
 
 🦀 Write a function named `join` to concatenate two `String` references. Call it from your main function with `let conference = join(&x, &String::from("2019"));` and `println!` the result.
