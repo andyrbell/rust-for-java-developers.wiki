@@ -1125,7 +1125,7 @@ fn read_data() -> Result<String, io::Error> {
 
 It might fail for a variety of reasons. One way to deal with this is just unwrap.
 
-🦀 Unwrap and assign to a function
+🦀 Unwrap and assign to a variable
 
 ```rust
 let data = read_data().unwrap();
