@@ -3,6 +3,12 @@
 🔎Hint  
 👀Observation  
 
+# Resources
+
+The Rust documentation is amazing. The following resources will be very helpful when working through the lab.
+
+* [Rust By Example](https://doc.rust-lang.org/rust-by-example/index.html)
+* [The Rust Book](https://doc.rust-lang.org/book/)
 
 # Hello, world!
 
