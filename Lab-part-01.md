@@ -1036,10 +1036,10 @@ devoxx::hello();
 We can also declare a module at the filename level...
 
 🦀 Create a file `model.rs` in `src/devoxx`  
-🦀 In the `devoxx.rs` include the module with `pub mod model;`  
+🦀 In `devoxx/mod.rs` include the module with `pub mod model;`  
+🦀 Move the struct `Conference` and any `impl`s from `main.rs` into the `model.rs` file.  
 🦀 Expose the `Conference` struct by making it public: `pub struct Conference`  
-🦀 Move the struct `Conference` and any `impl`s into the `model.rs` file.  
-🦀 Fix the import errors in `main.rs` with `use crate::devoxx::model::Conference;` 
+🦀 Fix the import errors in `main.rs` with `use crate::devoxx::model::Conference;`  
 
 🔎 Just as you would in Java you will need to sort out imports when moving code  
 🔎 The fields of the Conference struct will need to be made public.
