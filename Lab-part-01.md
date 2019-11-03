@@ -978,6 +978,169 @@ Your function should satisfy
   assert_eq!(rate(&rust_fest), NotSure);
   assert_eq!(rate(&fortran_days), WTF);
 ```
+# Iterators
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust 
+
+let notes = vec!["Do", "Re", "Mi", "Fa", "So", "La", "Ti"];
+
+for note in &notes {
+    eprintln!("{:#?}", note);
+}
+
+let result = notes.iter()
+    .filter(|&n| n.ends_with("a"))
+    .map(|&note| format!("{}!", note))
+    .collect::<Vec<String>>();
+
+
+```
+</pre></td><td><pre>
+
+```java
+        List<String> notes = asList("Do", "Re", "Mi", "Fa", "So", "La", "Ti", "Do");
+
+        for (String note : notes) {
+            System.out.println(note);
+        }
+
+        List<String> result = notes.stream()
+                .filter(note -> note.endsWith("a"))
+                .map(note -> note + "!")
+                .collect(Collectors.toList());
+  
+```
+</pre></td></tr></table>
+
+👀 The notes binding has type of [Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html) which is a growable array type, similar to an ArrayList in Java. It's constructed using the [vec!](https://doc.rust-lang.org/std/macro.vec.html) macro which allows Vecs to be defined with the same syntax as array expressions.
+
+Broadly there are 3 types of iterator
+
+ - `.iter()` yields an **immutable reference** of each item
+ - `.iter_mut()` yields **mutable references** of each item.
+ - `.into_iter()` yields an **owned value** of each item. This has the effect that the collection will be no longer useable.
+
+To make a new Vec we can either use the constructor or the macro.
+
+```rust
+let v = vec![1, 2, 3];
+
+let mut v = Vec::new();
+v.push(1);
+v.push(2);
+v.push(3);
+```    
+
+Iterators are lazy and need a consuming adaptor (`collect()`, `sum()`, `max()` etc) which is analogous to terminal operations in the Java streams API (`collect(toList())`, `sum()`, `max()` etc)
+
+Lets see a more complex example
+
+```rust
+let area = vec![
+    "Kings Landing",
+    "Winterfell",
+    "Casterly Rock",
+    "Eyrie",
+    "Tully",
+    "Pyke",
+    "Storm's End",
+    "Highgarden",
+    "Sunspear"
+];
+    
+let mut houses = vec![ 
+    "Targaryen",
+    "Starck", 
+    "Lannister",
+    "Arryn",
+    "Tully",
+    "Greyjoy",
+    "Baratheon",
+    "Tyrell",
+    "Martell"
+];
+
+houses.iter()
+    .zip(area.iter())
+    .enumerate()
+    .map(|(i,(house, area))|{
+        format!("{} {} of {}", i, house, area)
+    })
+    .take_while(|x| !x.starts_with("5"))
+    .for_each(|x|{
+        println!("{}", x);
+    });
+```    
+
+output: 
+
+```
+1 Starck of Winterfell
+2 Lannister of Casterly Rock
+3 Arryn of Eyrie
+4 Tully of Tully
+```
+
+Collecting types
+
+If we have 
+
+```rust
+let abc = chars.iter().collect();
+```
+
+The compiler will complain 
+
+<img src="./collect-error.png" width="300">
+
+This is a case where we need to specify the type so 
+
+```rust
+let abc : String = chars.iter().collect();
+```
+
+or we could use the so called turbo-fish syntax
+
+```rust
+let abc = chars.iter().collect::<String>();
+```
+
+The compiler can also use the return type of function to infer the type
+
+
+```rust
+fn abc() -> String {
+    vec!['a', '1', 'b', '2', 'c', '3']
+        .iter()
+        .filter(|c| c.is_ascii_alphabetic())
+        .collect()
+}
+```
+
+🦀 Transform the following multi-line string into a single line, comma separating the fruit. 
+
+```rust
+let fruit_and_veg = "apple,grape
+banana
+potato
+pear,strawberry,peach
+orange
+";
+```
+
+🔎 Use the [`.lines()`](https://doc.rust-lang.org/std/primitive.str.html#method.lines) method  
+🔎 Use this closure to filter out the vegatable `let only_fruit = |item: &&str| item != &"potato";`  
+🔎 Collect to `Vec<&str>` and then use the [`.join()`](https://doc.rust-lang.org/std/primitive.slice.html#method.join)  
+
+This assertion will prove your result
+
+```rust
+assert_eq!(fruit, "apple,grape,banana,pear,strawberry,peach,orange");
+```
+
 
 # Project Structure
 
