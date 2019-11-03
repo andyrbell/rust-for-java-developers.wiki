@@ -1115,7 +1115,7 @@ enum Result<T, E> {
 
 Either we receive Ok and our data of type `T`, or Err of type `E`. Rust provides some special syntax along with a ton of helper methods to `map`, `filter`, `unwrap` etc to make this concept ergonomic. Let’s see an example. 
 
-🦀 Create the following function
+🦀 Create the following function in `main.rs`
 
 ```rust
 fn read_data() -> Result<String, io::Error> {
