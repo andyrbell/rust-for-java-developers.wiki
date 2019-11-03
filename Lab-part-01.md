@@ -1051,7 +1051,7 @@ let area = vec![
     "Sunspear"
 ];
     
-let mut houses = vec![ 
+let houses = vec![ 
     "Targaryen",
     "Starck", 
     "Lannister",
