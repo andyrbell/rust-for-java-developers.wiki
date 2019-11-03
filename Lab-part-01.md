@@ -1120,7 +1120,7 @@ fn abc() -> String {
 }
 ```
 
-🦀 Transform the following multi-line string into a single line, comma separating the fruit. 
+🦀 Transform the following multi-line string into a single line of comma-separated fruits. 
 
 ```rust
 let fruit_and_veg = "apple,grape
@@ -1132,7 +1132,7 @@ orange
 ```
 
 🔎 Use the [`.lines()`](https://doc.rust-lang.org/std/primitive.str.html#method.lines) method  
-🔎 Use this closure to filter out the vegatable `let only_fruit = |item: &&str| item != &"potato";`  
+🔎 Use this closure to filter out the vegetable `let only_fruit = |item: &&str| item != &"potato";`  
 🔎 Collect to `Vec<&str>` and then use the [`.join()`](https://doc.rust-lang.org/std/primitive.slice.html#method.join)  
 
 This assertion will prove your result
