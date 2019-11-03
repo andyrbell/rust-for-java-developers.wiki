@@ -1,3 +1,9 @@
+#### Key
+🦀An action   
+🔎Hint  
+👀Observation  
+
+
 # Hello, world!
 
 🦀 Create & run a new Rust application 
