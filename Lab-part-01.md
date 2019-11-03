@@ -993,7 +993,7 @@ Your function should satisfy
     └── some-integration-tests.rs
 ```
 
-Notice there’s no unit tests in the tests folder. In Rust the convention is place unit tests in a test module in the same file as code it is testing. More about modules in a bit.
+Notice there’s no unit tests in the tests folder. In Rust the convention is to place unit tests in a test module in the same file as the code it is testing. More about modules in a bit.
 
 ## Package
 
