@@ -219,8 +219,6 @@ Here we know that `x` is a pointer to some data on the heap. Is it safe to copy 
 
 Moving the string to `y` makes the old variable `x` invalid. It can’t be used again in the program, the compiler will let you know if you accidentally do.
 
-🦀 Try using the moved value `x` by `println!`ing it
-
 👀 We should see: 
 
 <kbd><img src="move-error.png"/></kbd>
