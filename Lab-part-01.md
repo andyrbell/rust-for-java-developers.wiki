@@ -903,7 +903,7 @@ assert_eq!(filter_chars, "ABCDEFG!");
 
 ## Destructuring 
 
-Match expressions can destructure. Here is an example of destructuring a 2-tuple of `i32`s. The second match arm has guard on it. 
+Match expressions can destructure. Here is an example of destructuring a 2-tuple of `i32`s. The second match arm has a guard on it. 
 
 ```rust
 enum Status {
