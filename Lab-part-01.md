@@ -339,6 +339,100 @@ Let's recap. In order to mutate our data we had to
 
 🦀 Remove the invalid `println!`
 
+# Strings
+
+
+<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
+<pre>
+
+```rust
+  let s1 : &str = "a string literal";
+  let s2 : String = String::from(s1);
+
+```
+</pre></td><td><pre>
+
+```java
+String s = "Good ol' Java String";
+  
+```
+</pre></td></tr></table>
+
+Unlike Java **there are two main types of string in Rust**. [`String`](https://doc.rust-lang.org/std/string/struct.String.html) in Rust is akin to StringBuilder in Java. It’s heap allocated. A mutable dynamic thing. 
+
+By comparison we have [`str`](https://doc.rust-lang.org/std/primitive.str.html). It is a primitive type however we only ever interact with it in its borrowed form: `&str` (pronounced: *string slice*).  It has a fixed size and is immutable. If you need a mutable string, use a `String` instead.
+
+String literals in your code will be baked into the binary and effectively have a static lifetime.
+
+## String slice a.k.a. &str
+
+```rust
+    let hello_world : &str = "Hello, world";
+    let hello = &hello_world[..5];
+    let world = &hello_world[7..];
+    let separator = &hello_world[5..7];
+```
+
+👀 `hello_world` is an immutable string slice.   
+👀 There is only one string in example, the bindings are all just views/slices over the same bit of data.
+
+🦀 Slice into the Devoxx address to pick out the post code, "2030"
+
+```rust
+let devoxx_address = "Kinepolis, Groenendaallaan 394, 2030 Antwerp (Belgium)";
+```
+## String
+
+If we want a mutable or owned `String` we can either start with the empty String: `let s = String::new();` or we have several ways to initialize a heap allocated `String` with a string slice:
+
+```rust
+let s = String::from(hello_world);
+let s = hello_world.into();
+let s = hello_world.to_string();
+```
+
+We can also slice into owned `String`s not just slices. 
+
+```rust
+let hello_world_owned : String = String::from(hello_world);
+let hello_slice : &str = &hello_world_owned[..5];
+```
+
+Let's standardise a phone number  
+🦀 Create a string slice named *devoxx_num* of "050 67 57 91"   
+🦀 Drop the leading 0 by slicing into *devoxx_num*.  
+🦀 Create an owned [String](https://doc.rust-lang.org/std/string/struct.String.html) *phone_num* from the string slice  
+🦀 Standardize the phone number inserting the prefix *"+32"*  
+
+
+
+## UTF-8
+
+
+Another big difference from the JVM world is that in both cases these data structures are designed for use with valid unicode values only. 
+
+> "Rust has chosen to make the correct handling of String data the default behavior for all Rust programs, which means programmers have to put more thought into handling UTF-8 data upfront” - [Rust Book Ch8](https://doc.rust-lang.org/book/ch08-02-strings.html)
+
+
+
+## Indexing into Strings
+
+
+In practice this means that we don’t use indices to slice into a string. There is a good example from the Rust book
+
+```rust
+let hello = "Здравствуйте";
+let first = &hello[0];
+```
+
+This doesn’t compile 💥. Rust prevents access like this and this is a great example why. The first letter is not the numeral 3 but is the Cyrillic letter Ze (like the pronunciation of ⟨z⟩ in "zoo"). This is the unicode U+0417 and in UTF-8 is represented by 2 bytes 208 followed by 151. 208 isn’t even a valid char on its own!
+
+The way to do the above in rust is to get a char iterator 
+
+```rust
+let answer = foo.chars().nth(0);
+```
+
 # Structs
 
 
@@ -691,104 +785,6 @@ Every impl for a trait must exist in either the crate that defines the trait or 
 🦀 Solve the compiler error by implementing the [`std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html) trait for the `Conference` struct we made earlier
 
 🔎 Use the [`write!`](https://doc.rust-lang.org/std/macro.write.html) macro to get the job done 
-
-
-
-
-
-# Strings
-
-
-<table><tr><th>Rust</th><th>Java</th></tr><tr><td>
-<pre>
-
-```rust
-  let s1 : &str = "a string literal";
-  let s2 : String = String::from(s1);
-
-```
-</pre></td><td><pre>
-
-```java
-String s = "Good ol' Java String";
-  
-```
-</pre></td></tr></table>
-
-Unlike Java **there are two main types of string in Rust**. [`String`](https://doc.rust-lang.org/std/string/struct.String.html) in Rust is akin to StringBuilder in Java. It’s heap allocated. A mutable dynamic thing. 
-
-By comparison we have [`str`](https://doc.rust-lang.org/std/primitive.str.html). It is a primitive type however we only ever interact with it in its borrowed form: `&str` (pronounced: *string slice*).  It has a fixed size and is immutable. If you need a mutable string, use a `String` instead.
-
-String literals in your code will be baked into the binary and effectively have a static lifetime.
-
-## String slice a.k.a. &str
-
-```rust
-    let hello_world : &str = "Hello, world";
-    let hello = &hello_world[..5];
-    let world = &hello_world[7..];
-    let separator = &hello_world[5..7];
-```
-
-👀 `hello_world` is an immutable string slice.   
-👀 There is only one string in example, the bindings are all just views/slices over the same bit of data.
-
-🦀 Slice into the Devoxx address to pick out the post code, "2030"
-
-```rust
-let devoxx_address = "Kinepolis, Groenendaallaan 394, 2030 Antwerp (Belgium)";
-```
-## String
-
-If we want a mutable or owned `String` we can either start with the empty String: `let s = String::new();` or we have several ways to initialize a heap allocated `String` with a string slice:
-
-```rust
-let s = String::from(hello_world);
-let s = hello_world.into();
-let s = hello_world.to_string();
-```
-
-We can also slice into owned `String`s not just slices. 
-
-```rust
-let hello_world_owned : String = String::from(hello_world);
-let hello_slice : &str = &hello_world_owned[..5];
-```
-
-Let's standardise a phone number  
-🦀 Create a string slice named *devoxx_num* of "050 67 57 91"   
-🦀 Drop the leading 0 by slicing into *devoxx_num*.  
-🦀 Create an owned [String](https://doc.rust-lang.org/std/string/struct.String.html) *phone_num* from the string slice  
-🦀 Standardize the phone number inserting the prefix *"+32"*  
-
-
-
-## UTF-8
-
-
-Another big difference from the JVM world is that in both cases these data structures are designed for use with valid unicode values only. 
-
-> "Rust has chosen to make the correct handling of String data the default behavior for all Rust programs, which means programmers have to put more thought into handling UTF-8 data upfront” - [Rust Book Ch8](https://doc.rust-lang.org/book/ch08-02-strings.html)
-
-
-
-## Indexing into Strings
-
-
-In practice this means that we don’t use indices to slice into a string. There is a good example from the Rust book
-
-```rust
-let hello = "Здравствуйте";
-let first = &hello[0];
-```
-
-This doesn’t compile 💥. Rust prevents access like this and this is a great example why. The first letter is not the numeral 3 but is the Cyrillic letter Ze (like the pronunciation of ⟨z⟩ in "zoo"). This is the unicode U+0417 and in UTF-8 is represented by 2 bytes 208 followed by 151. 208 isn’t even a valid char on its own!
-
-The way to do the above in rust is to get a char iterator 
-
-```rust
-let answer = foo.chars().nth(0);
-```
 
 # Match
 
