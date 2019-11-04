@@ -393,7 +393,7 @@ If we want a mutable or owned `String` we can either start with the empty String
 
 ```rust
 let s = String::from(hello_world);
-let s = hello_world.into();
+let s: String = hello_world.into();
 let s = hello_world.to_string();
 ```
 
