@@ -995,7 +995,7 @@ let area = vec![
     
 let houses = vec![ 
     "Targaryen",
-    "Starck", 
+    "Stark", 
     "Lannister",
     "Arryn",
     "Tully",
@@ -1020,7 +1020,7 @@ houses.iter()
 output: 
 
 ```
-1 Starck of Winterfell
+1 Stark of Winterfell
 2 Lannister of Casterly Rock
 3 Arryn of Eyrie
 4 Tully of Tully
