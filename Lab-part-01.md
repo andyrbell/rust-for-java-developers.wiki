@@ -1,7 +1,7 @@
 #### Key
-🦀An action   
-🔎Hint  
-👀Observation  
+🦀 An action   
+🔎 Hint  
+👀 Observation  
 
 # Resources
 
