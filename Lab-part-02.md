@@ -12,10 +12,14 @@ We're going to build a command line application to browse the Devoxx Conference 
 
 ## Section 0 - Starter for 10
 
-Clone the [rust-for-java-developers](https://github.com/andyrbell/rust-for-java-developers) repository.
+Clone the [rust-for-java-developers](https://github.com/andyrbell/rust-for-java-developers) repository and run cargo to pull down the dependencies and build the starter project.
 ```bash
 git clone git@github.com:andyrbell/rust-for-java-developers.git
+cd rust-for-java-developers
+cargo build
 ```
+
+The starter project on the `master` branch is where we will work throughout this part of the lab. If you get stuck, the answers to each sections are on the `solutions` branch.
 
 Open the project in your favourite Rust-supporting IDE - we're using the [IntelliJ Rust](https://intellij-rust.github.io/) plugin but [others options](https://github.com/rust-unofficial/awesome-rust#ides) are available.
 
