@@ -463,7 +463,7 @@ impl Conference {
 </pre></td><td><pre>
 
 ```java
-public Conference {
+public class Conference {
 	String name;
 	int capacity;
 	
